@@ -24,3 +24,7 @@ logs
 !.env.example
 
 /generated/prisma
+
+## Ferramentas internas para dev
+/design
+PRODUCT.md

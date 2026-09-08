@@ -90,47 +90,187 @@ useSeoMeta({
     ogImage: "https://samuel.redstoneweb.com.br/images/og-image.jpg",
     twitterCard: "summary_large_image",
 });
+
+const catalogo = [
+    {
+        serial: "PROJ. 001",
+        kind: "OBRA" as const,
+        title: "Starting Music",
+        description:
+            "Plataforma de streaming de música com algoritmo de recomendação em Python (Scikit-Learn/Flask) voltado à descoberta de artistas independentes.",
+        materials: "Node.js · Nuxt · TypeScript · Python · Pandas · Scikit-Learn · Flask",
+        dating: "2024",
+        link: "https://startingmusic.com.br",
+        state: "No ar",
+    },
+    {
+        serial: "PROJ. 002",
+        kind: "PAPER" as const,
+        title: "Starting Music: streaming e recomendação",
+        description:
+            "Trabalho de conclusão de curso documentando a arquitetura do sistema e a modelagem do algoritmo de recomendação. Coautoria com Murillo Albino.",
+        materials: "Machine Learning · Sistemas de recomendação",
+        dating: "2024",
+        link: "/StartingMusic_TCC_SAMUEL_CONRADT_DO_AMARAL_E_MURILLO_ALBINO.pdf",
+    },
+    {
+        serial: "PROJ. 003",
+        kind: "EXPERIMENTO" as const,
+        title: "VonIA",
+        description:
+            "Assistente em Python/PyTorch treinado para responder dúvidas conceituais e resolver exercícios de Ciência da Computação.",
+        materials: "Python · Pandas · Scikit-Learn · PyTorch",
+        dating: "2024",
+        link: "https://github.com/SameDev/VonIA",
+    },
+    {
+        serial: "PROJ. 004",
+        kind: "OBRA" as const,
+        title: "GymCalc",
+        description:
+            "API em NestJS e PostgreSQL para cálculo de necessidades calóricas, prescrição de treinos e histórico de evolução de alunos.",
+        materials: "NestJS · TypeScript · PostgreSQL",
+        dating: "2024",
+        link: "https://github.com/SameDev/gym-calc",
+    },
+    {
+        serial: "PROJ. 005",
+        kind: "OBRA" as const,
+        title: "TuneSound",
+        description:
+            "E-commerce de instrumentos musicais construído com HTML, CSS e JavaScript para a disciplina de Desenvolvimento Web I no IFC.",
+        materials: "HTML · CSS · JavaScript",
+        dating: "2023",
+        link: "https://github.com/SameDev/TuneSound",
+    },
+];
+
+const registro = [
+    {
+        period: "Fev 2025 — Presente",
+        role: "Desenvolvedor Full Stack",
+        current: true,
+        entries: [
+            "Desenvolvimento de serviços em NestJS, Angular e PostgreSQL para plataforma médica.",
+            "Implementação de videochamadas em tempo real via WebRTC e disparos automatizados pela WhatsApp API.",
+            "Auditoria de código e mitigação de mais de 40 vulnerabilidades críticas (incluindo SQL Injection e falhas de autenticação).",
+            "Padronização do fluxo de desenvolvimento e condução de code reviews na equipe.",
+        ],
+        stack: "NestJS, Angular, PostgreSQL, Docker, MongoDB e Ionic",
+    },
+    {
+        period: "Nov 2023 — Jan 2025",
+        role: "Desenvolvedor Full Stack Autônomo",
+        entries: [
+            "Desenvolvimento full stack de aplicações web e mobile utilizando Next.js, React, NestJS e PostgreSQL.",
+            "Modelagem de banco de dados, escrita de APIs REST e publicação de serviços em ambiente Docker.",
+            "Otimização de performance de renderização e configuração de rotinas de backup e segurança.",
+        ],
+        stack: "Next.js, React, NestJS, TypeScript, PostgreSQL, MongoDB, PHP, Python e Docker",
+    },
+];
+
+const { data: recentes } = await useFetch<{ posts: { slug: string; title: string; excerpt: string | null; publishedAt: string; category: string | null }[] }>(
+    "/api/blog",
+    { query: { limit: 3 }, default: () => ({ posts: [] }) },
+);
+
+const formatarData = (iso: string) =>
+    new Date(iso).toLocaleDateString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+    });
 </script>
 
 <template>
-    <article class="portfolio-container">
-        <section id="hero" class="hero">
-            <div class="hero-bg"></div>
-            <div class="container hero-content">
-                <div class="hero-text">
-                    <h1 class="animate-fade-up">Samuel Conradt do Amaral</h1>
-                    <h2 class="animate-fade-up delay-1">
-                        Full Stack Developer & AI Developer
-                    </h2>
-                    <p class="animate-fade-up delay-2">
-                        Transformando ideias em soluções digitais inovadoras e
-                        eficientes.
+    <article>
+        <section id="inicio" class="plate frontispicio">
+            <div class="plate__frame">
+                <Rail ticks>
+                    <span class="rail__entry rail__plate-no" data-numeral>PL. 00</span>
+                    <span class="rail__entry">Início</span>
+                    <span class="rail__entry">Full Stack · IA</span>
+                    <span class="rail__entry rail__entry--stack">
+                        Ciência da Computação
+                    </span>
+                    <span class="rail__entry" data-numeral>
+                        {{ catalogo.length }} obras no catálogo
+                    </span>
+                </Rail>
+
+                <div class="plate__body frontispicio__body">
+                    <div class="frontispicio__plate">
+                        <img
+                            src="/images/busto.png"
+                            width="1024"
+                            height="1024"
+                            alt="Retrato de Samuel Conradt do Amaral"
+                            fetchpriority="high"
+                            decoding="async"
+                        />
+                    </div>
+
+                    <h1 class="monument frontispicio__name">
+                        Samuel<br />Conradt<br />do Amaral
+                    </h1>
+
+                    <p class="frontispicio__assercao">
+                        Desenvolvedor Full Stack focado em arquitetura limpa e
+                        soluções de alto desempenho. Com experiência sólida em
+                        Node.js, NestJS e React, atuo no desenvolvimento de
+                        plataformas complexas, desde sistemas de telemedicina até
+                        aplicações com integração de IA.
                     </p>
-                    <div class="hero-buttons animate-fade-up delay-3">
-                        <a href="#contact" class="btn-primary">Contato</a>
-                        <a href="#main-projects" class="btn-secondary"
-                            >Projetos</a
-                        >
+
+                    <dl class="ficha-abertura">
+                        <div>
+                            <dt>Atuação</dt>
+                            <dd>Full Stack desde fev/2025</dd>
+                        </div>
+                        <div>
+                            <dt>Stack</dt>
+                            <dd>NestJS · Angular · TypeScript · PostgreSQL · Docker · Python</dd>
+                        </div>
+                        <div>
+                            <dt>Prova</dt>
+                            <dd>
+                                40+ vulnerabilidades críticas eliminadas em
+                                sistema médico, incluindo SQL Injection
+                            </dd>
+                        </div>
+                    </dl>
+
+                    <div class="frontispicio__foot">
+                        <Seal stamp>Aberto a propostas</Seal>
+                        <a class="frontispicio__enter" href="#o-que-eu-fiz">
+                            <span>O que eu fiz</span>
+                            <Mark name="arrow-down" :size="13" />
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="about-me" class="about section-padding">
-            <div class="container">
-                <div class="glass-panel about-grid">
-                    <div class="about-text">
-                        <h2 class="section-title">Sobre Mim</h2>
+        <section class="plate plate--tight">
+            <div class="plate__frame">
+                <Rail ticks>
+                    <span class="rail__entry rail__plate-no" data-numeral>PL. 00</span>
+                    <span class="rail__entry">Sobre mim</span>
+                </Rail>
+
+                <div class="plate__body">
+                    <div class="prose sobre">
                         <p>
-                            Desenvolvedor Full Stack focado em arquitetura limpa
-                            e soluções de alto desempenho. Com experiência
-                            sólida em Node.js, NestJS e React, atuo no
-                            desenvolvimento de plataformas complexas, desde
-                            sistemas de telemedicina até aplicações com
-                            integração de IA. Atualmente cursando Ciência da
-                            Computação, sou movido pelo desafio de transformar
-                            requisitos de negócio em software seguro, eficiente
-                            e escalável.
+                            <span class="capitular">D</span>esenvolvedor
+                            Full Stack focado em arquitetura limpa e soluções
+                            de alto desempenho. Com experiência sólida em
+                            Node.js, NestJS e React, atuo no desenvolvimento de
+                            plataformas complexas, desde sistemas de
+                            telemedicina até aplicações com integração de IA.
+                            Atualmente cursando Ciência da Computação, sou movido
+                            pelo desafio de transformar requisitos de negócio em
+                            software seguro, eficiente e escalável.
                         </p>
                         <p>
                             Foco em criar soluções que não apenas funcionam, mas
@@ -138,341 +278,333 @@ useSeoMeta({
                             usuários finais.
                         </p>
                     </div>
-                    <div class="about-image">
-                        <NuxtImg
-                            src="/images/foto-perfil.jpg"
-                            alt="Samuel Conradt do Amaral"
-                            width="300"
-                            height="300"
-                        />
-                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="main-projects" class="projects section-padding">
-            <div class="container">
-                <h2 class="section-title">Projetos Principais</h2>
-                <div class="projects-grid">
-                    <ProjectCard
-                        title="Starting Music"
-                        description="Uma plataforma que transforma o ato de ouvir música em uma experiência multissensorial completa, onde contexto, emoção e arte se encontram."
-                        stack="NodeJs, Nuxt, Typescript, Python, Pandas, Scikit-Learn e Flask."
-                        link="https://startingmusic.com.br"
+        <section id="o-que-eu-fiz" class="plate">
+            <div class="plate__frame">
+                <Rail ticks>
+                    <span class="rail__entry rail__plate-no" data-numeral>PL. 01</span>
+                    <span class="rail__entry">O que eu fiz</span>
+                    <span class="rail__entry" data-numeral>
+                        {{ catalogo.length }} entradas
+                    </span>
+                </Rail>
+
+                <div class="plate__body">
+                    <h2 class="plate-title">O que eu fiz</h2>
+                    <div class="rule verbete__rule" />
+
+                    <Ficha
+                        v-for="item in catalogo"
+                        :key="item.serial"
+                        v-bind="item"
                     />
-                    <ProjectCard
-                        title="VonIA"
-                        description="Projeto que tem como objetivo desenvolver uma IA para auxiliar iniciantes na ciências da computação, para ajudar nos estudos e compreensão dos conteudos."
-                        stack="Python, Pandas, Scikit-Learn e PyTorch"
-                        link="https://github.com/SameDev/VonIA"
-                    />
-                    <ProjectCard
-                        title="GymCalc"
-                        description="Sistema para calculo nutricional, progressão de treinos e acompanhamento de alunos para academias."
-                        stack="NestJS, Typescript e PostgresSQL"
-                        link="https://github.com/SameDev/gym-calc"
-                    />
-                    <ProjectCard
-                        title="TuneSound"
-                        description="Uma loja virtual de instrumentos, é um projeto de e-commerce desenvolvido por uma equipe de dois programadores front-end. Ele foi desenvolvido no Instituto Federal Catarinense, para um trabalho da materia de Desenvolvimento Web I. A loja virtual oferece uma ampla gama de produtos, incluindo guitarras, violões e baixo. "
-                        stack="HTML, CSS e JavaScript"
-                        link="https://github.com/SameDev/TuneSound"
+                </div>
+            </div>
+        </section>
+
+        <section id="experiencia" class="plate">
+            <div class="plate__frame">
+                <Rail ticks>
+                    <span class="rail__entry rail__plate-no" data-numeral>PL. 02</span>
+                    <span class="rail__entry">Experiência</span>
+                </Rail>
+
+                <div class="plate__body">
+                    <h2 class="plate-title">Experiência</h2>
+                    <div class="rule verbete__rule" />
+
+                    <Registro
+                        v-for="item in registro"
+                        :key="item.period"
+                        v-bind="item"
                     />
                 </div>
             </div>
         </section>
 
         <section
-            id="professional-experience"
-            class="experience section-padding"
+            v-if="recentes?.posts?.length"
+            id="blog"
+            class="plate"
         >
-            <div class="container">
-                <h2 class="section-title">Experiência Profissional</h2>
-                <div class="timeline-container">
-                    <TimelineItem
-                        role="Desenvolvedor Full Stack Junior"
-                        period="Fev 2025 - Presente"
-                        impact="Participação em definições técnicas e implementação de fluxos escaláveis sob arquitetura NestJS.
-Engenharia de soluções de comunicação em tempo real, implementando atendimento via vídeo (WebRTC) e integrações automatizadas com WhatsApp API, resultando em maior eficiência operacional no fluxo de pacientes.
-Colaboração ativa no onboarding de novos membros e apoio na padronização de práticas de código (Code Review).
-Definição de arquitetura de software e fluxos de dados, assegurando performance e escalabilidade para suportar o crescimento da base de usuários.
-Auditoria e blindagem de segurança em sistema médico, eliminando mais de 40 vulnerabilidades críticas (incluindo SQL Injection) e reforçando a integridade da aplicação.
-"
-                        tech="NestJs, Angular, PostgreSQL, Docker, MongoDB e Ionic."
-                    />
-                    <TimelineItem
-                        role="Desenvolvedor Full Stack Autonomo"
-                        period="Nov 2023 - Jan 2025"
-                        impact="Desenvolvimento e entrega de soluções Web e Mobile de ponta a ponta, traduzindo requisitos de negócio em produtos digitais escaláveis utilizando Next.js, React e TypeScript.
-Gestão integral do ciclo de vida dos projetos, desde a concepção e arquitetura até o deploy e otimização, garantindo alinhamento estratégico com as métricas de sucesso dos clientes.
-Implementação de boas práticas de segurança e performance, assegurando interfaces responsivas e alta disponibilidade dos serviços entregues.
-"
-                        tech="NextJs, React, NestJs, TypeScript, PostgreSQL, MongoDB, PHP, Python e Docker."
-                    />
-                </div>
-            </div>
-        </section>
+            <div class="plate__frame">
+                <Rail ticks>
+                    <span class="rail__entry rail__plate-no" data-numeral>PL. 03</span>
+                    <span class="rail__entry">Blog</span>
+                </Rail>
 
-        <section id="ai-projects" class="ai-research section-padding">
-            <div class="container">
-                <h2 class="section-title">IA & Pesquisa</h2>
-                <div class="ai-grid">
-                    <NuxtLink
-                        to="/StartingMusic_TCC_SAMUEL_CONRADT_DO_AMARAL_E_MURILLO_ALBINO.pdf"
-                        target="_blank"
-                        rel="noopener"
-                    >
-                        <div class="glass-panel ai-card">
-                            <h3>
-                                Starting Music: PLATAFORMA DE STREAMING DE
-                                MÚSICA
-                            </h3>
-                            <p class="type">Paper / TCC</p>
-                            <p>
-                                Estudo e desenvolvimento de uma plataforma de
-                                streaming de música que utiliza algoritmos de
-                                machine learning para recomendar faixas,
-                                impulsionando artistas iniciantes.
-                            </p>
-                        </div>
+                <div class="plate__body">
+                    <h2 class="plate-title">Do blog</h2>
+                    <div class="rule verbete__rule" />
+
+                    <ul class="pranchas">
+                        <li v-for="post in recentes.posts" :key="post.slug">
+                            <NuxtLink
+                                class="prancha"
+                                :to="`/blog/${post.slug}`"
+                            >
+                                <time
+                                    class="prancha__date"
+                                    :datetime="post.publishedAt"
+                                >
+                                    {{ formatarData(post.publishedAt) }}
+                                </time>
+                                <span class="prancha__title">
+                                    {{ post.title }}
+                                </span>
+                                <span v-if="post.excerpt" class="prancha__excerpt">
+                                    {{ post.excerpt }}
+                                </span>
+                                <Mark name="arrow-right" :size="13" />
+                            </NuxtLink>
+                        </li>
+                    </ul>
+
+                    <NuxtLink class="action pranchas__all" to="/blog">
+                        Ver todos os textos
+                        <Mark name="arrow-right" :size="13" />
                     </NuxtLink>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="contact section-padding">
-            <div class="container">
-                <div class="glass-panel contact-box">
-                    <h2>Vamos construir algo grande?</h2>
-                    <p>
-                        Estou pronto para levar seu projeto para o próximo
-                        nível.
-                    </p>
-                    <div class="contact-links">
-                        <a
-                            href="https://www.linkedin.com/in/samuel-conradt-b5a77b27a"
-                            target="_blank"
-                            class="btn-primary"
-                            >LinkedIn</a
-                        >
-                        <a
-                            href="https://github.com/SameDev"
-                            target="_blank"
-                            class="btn-secondary"
-                            >GitHub</a
-                        >
-                        <a
-                            href="mailto:conradtsamuel@gmail.com"
-                            class="btn-secondary"
-                            >Email</a
-                        >
-                    </div>
                 </div>
             </div>
         </section>
     </article>
 </template>
 
-<style lang="scss" scoped>
-@use "../styles/core/variables" as *;
-.portfolio-container {
-    min-height: 100vh;
-    background: radial-gradient(circle at top right, #230909, var(--bg-color));
-    font-family: $font-family-primary;
+<style scoped lang="scss">
+@use "../styles/mixins/media" as *;
+@use "../styles/mixins/marginalia" as *;
+@use "../styles/mixins/rule" as *;
+
+.frontispicio {
+    padding-top: var(--div-12);
 }
 
-.section-padding {
-    padding: 6rem 0;
+.frontispicio__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 440px);
+    grid-template-areas:
+        "name  plate"
+        "asser plate"
+        "ficha plate"
+        "foot  plate";
+    align-items: start;
+    column-gap: var(--div-6);
+
+    @include upto-mobile {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "plate" "name" "asser" "ficha" "foot";
+        row-gap: var(--div-3);
+    }
 }
 
-.hero {
-    min-height: 90vh;
-    display: flex;
-    align-items: center;
+.frontispicio__plate {
+    @include registration-marks(14px, -7px);
+
+    grid-area: plate;
     position: relative;
-    overflow: hidden;
-
-    .hero-bg {
-        position: absolute;
-        top: -20%;
-        right: -10%;
-        width: 600px;
-        height: 600px;
-        background: radial-gradient(
-            circle,
-            rgba(248, 56, 56, 0.15) 0%,
-            rgba(0, 0, 0, 0) 70%
-        );
-        border-radius: 50%;
-        filter: blur(60px);
-        z-index: 0;
-    }
-
-    .hero-content {
-        position: relative;
-        z-index: 1;
-        width: 100%;
-    }
-
-    h1 {
-        font-size: 4rem;
-        font-weight: 700;
-        margin-bottom: 1rem;
-        line-height: 1.1;
-        background: linear-gradient(to right, #fff, #b89494);
-        background-clip: text;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-    }
-
-    h2 {
-        font-size: 1.5rem;
-        color: $primary-color;
-        margin-bottom: 2rem;
-        font-weight: 500;
-    }
-
-    p {
-        font-size: 1.2rem;
-        color: $text-muted;
-        max-width: 600px;
-        margin-bottom: 3rem;
-    }
-
-    .hero-buttons {
-        display: flex;
-        gap: 1.5rem;
-    }
-}
-
-.about-grid {
-    display: flex;
-    padding: 2rem;
-    gap: 2rem;
-    justify-content: space-around;
-    flex: 1;
-    flex-flow: wrap row;
-    align-items: center;
-    .about-text {
-        flex: 1;
-    }
-    .about-image {
-        flex: 1;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .about-text p {
-        margin-bottom: 1.5rem;
-        color: $text-muted;
-        font-size: 1.1rem;
-        text-align: justify;
-    }
+    z-index: 1;
+    border: var(--hair) solid var(--rule-strong);
+    align-self: start;
+    max-width: 440px;
+    width: 100%;
+    justify-self: end;
 
     img {
-        aspect-ratio: 1/1;
-        width: 400px;
-        height: 400px;
-        object-fit: cover;
-        background: #1e293b;
-        border-radius: 20px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 1px solid $glass-border-color;
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    @include upto-mobile {
+        max-width: 100%;
+        justify-self: stretch;
     }
 }
 
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+.frontispicio__name {
+    grid-area: name;
+    position: relative;
+    z-index: 2;
+    padding-bottom: var(--div-2);
+    font-size: clamp(2rem, 5vw, 4.8rem);
+    font-stretch: 78%;
+    line-height: var(--lh-tight);
 }
 
-.ai-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+.frontispicio__assercao {
+    grid-area: asser;
+    position: relative;
+    z-index: 2;
+    max-width: 46ch;
+    margin-top: var(--div-3);
+    font-family: var(--face-read);
+    font-size: var(--t-lead);
+    line-height: var(--lh-read);
+    color: var(--ink);
 
-    .ai-card {
-        padding: 2rem;
+    @include upto-mobile {
+        margin-top: 0;
+    }
+}
 
-        h3 {
-            color: $secondary-color;
-            margin-bottom: 0.5rem;
+.ficha-abertura {
+    grid-area: ficha;
+    position: relative;
+    z-index: 2;
+    max-width: 52ch;
+    margin-top: var(--div-4);
+
+    > div {
+        display: grid;
+        grid-template-columns: 11ch minmax(0, 1fr);
+        gap: var(--div-2);
+        padding-block: var(--div-2);
+        border-top: var(--hair) solid var(--rule);
+
+        @include upto-mobile {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 2px;
         }
+    }
 
-        .type {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: $text-muted;
-            margin-bottom: 1rem;
-        }
+    dt {
+        @include marginal-type;
+
+        padding-top: 3px;
+    }
+
+    dd {
+        font-family: var(--face-mono);
+        font-size: var(--t-label);
+        line-height: 1.6;
+        color: var(--ink);
+    }
+
+    @include upto-mobile {
+        margin-top: 0;
     }
 }
 
-.contact-box {
-    text-align: center;
-    padding: 4rem 2rem;
-    max-width: 800px;
-    margin: 0 auto;
+.frontispicio__foot {
+    grid-area: foot;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--div-3);
+    margin-top: var(--div-6);
+    position: relative;
+    z-index: 2;
 
-    h2 {
-        font-size: 2.5rem;
-        margin-bottom: 1rem;
-        color: $primary-color;
-    }
-
-    p {
-        color: $text-muted;
-        margin-bottom: 3rem;
-        font-size: 1.2rem;
-    }
-
-    .contact-links {
-        display: flex;
-        justify-content: center;
-        gap: 1.5rem;
-        flex-wrap: wrap;
+    @include upto-mobile {
+        margin-top: var(--div-2);
     }
 }
 
-.animate-fade-up {
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards;
-}
+.frontispicio__enter {
+    @include marginal-type;
 
-.delay-1 {
-    animation-delay: 0.2s;
-}
-.delay-2 {
-    animation-delay: 0.4s;
-}
-.delay-3 {
-    animation-delay: 0.6s;
-}
+    display: inline-flex;
+    align-items: center;
+    gap: var(--div);
+    min-height: 44px;
+    color: var(--stone);
+    transition: color var(--t-swap) ease;
 
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    &:hover,
+    &:focus-visible {
+        color: var(--ink);
     }
 }
 
-@media (max-width: 768px) {
-    .hero h1 {
-        font-size: 2.5rem;
+.verbete__rule {
+    margin-block: var(--div-3) var(--div-6);
+}
+
+.verbete {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: var(--div-6);
+
+    @include upto-tablet {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--div-4);
+    }
+}
+
+.verbete__ficha {
+    align-self: start;
+    border-left: var(--hair) solid var(--rule);
+    padding-left: var(--div-3);
+
+    @include upto-tablet {
+        border-left: none;
+        border-top: var(--hair) solid var(--rule);
+        padding-left: 0;
+        padding-top: var(--div-2);
     }
 
-    .about-grid {
-        grid-template-columns: 1fr;
-        padding: 2rem;
+    > div + div {
+        margin-top: var(--div-3);
     }
+
+    dt {
+        @include marginal-type;
+
+        margin-bottom: 4px;
+    }
+
+    dd {
+        font-family: var(--face-mono);
+        font-size: var(--t-label);
+        line-height: 1.6;
+        color: var(--ink);
+    }
+}
+
+.prancha {
+    display: grid;
+    grid-template-columns: 12ch minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--div-3);
+    padding-block: var(--div-3);
+    border-top: var(--hair) solid var(--rule);
+    color: var(--stone);
+    transition: color var(--t-swap) ease;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--ink);
+    }
+
+    @include upto-mobile {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--div);
+    }
+}
+
+.prancha__date {
+    @include marginal-type;
+}
+
+.prancha__title {
+    font-family: var(--face-display);
+    font-stretch: 80%;
+    font-weight: 700;
+    font-size: var(--t-h4);
+    line-height: var(--lh-heading);
+    text-transform: uppercase;
+    letter-spacing: var(--track-display);
+    color: var(--ink);
+}
+
+.prancha__excerpt {
+    display: none;
+}
+
+.pranchas__all {
+    margin-top: var(--div-4);
 }
 </style>

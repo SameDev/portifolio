@@ -1,0 +1,43 @@
+@mixin upto-mobile {
+    @media (max-width: 640px) {
+        @content;
+    }
+}
+
+@mixin tablet {
+    @media (min-width: 641px) and (max-width: 1024px) {
+        @content;
+    }
+}
+
+@mixin upto-tablet {
+    @media (max-width: 1024px) {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @media (min-width: 1025px) {
+        @content;
+    }
+}
+
+@mixin wide {
+    @media (min-width: 1440px) {
+        @content;
+    }
+}
+
+@mixin scroll-driven {
+    @supports (animation-timeline: scroll()) {
+        @media (prefers-reduced-motion: no-preference) {
+            @content;
+        }
+    }
+}
+
+@mixin motion-ok {
+    @media (prefers-reduced-motion: no-preference) {
+        @content;
+    }
+}

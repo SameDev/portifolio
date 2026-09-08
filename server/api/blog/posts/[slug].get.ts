@@ -42,7 +42,6 @@ export default defineEventHandler(async (event) => {
       });
     }
 
-    // Se o post não está publicado, retornar 404 (exceto se for admin)
     if (!post.published) {
       throw createError({
         statusCode: 404,

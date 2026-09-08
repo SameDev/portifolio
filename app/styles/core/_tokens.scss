@@ -1,0 +1,100 @@
+:root {
+    --div: 8px;
+    --div-2: 16px;
+    --div-3: 24px;
+    --div-4: 32px;
+    --div-6: 48px;
+    --div-8: 64px;
+    --div-12: 96px;
+    --div-16: 128px;
+    --div-24: 192px;
+
+    --rail: 120px;
+    --rail-tablet: 96px;
+
+    --cell: 0.62em;
+
+    --face-display: "Archivo", "Archivo Fallback", system-ui, sans-serif;
+    --face-gothic: "Grenze Gotisch", "Archivo Fallback", serif;
+    --face-mono: "Azeret Mono", "Azeret Fallback", ui-monospace, monospace;
+    --face-read: "Alegreya", "Alegreya Fallback", Georgia, serif;
+
+    --t-marginal: 0.6875rem;
+    --t-label: 0.8125rem;
+    --t-body: 1rem;
+    --t-read: 1.1875rem;
+    --t-lead: 1.25rem;
+    --t-h4: 1.5rem;
+    --t-h3: 1.953rem;
+    --t-h2: 2.441rem;
+    --t-h1: 3.052rem;
+
+    --t-monument: clamp(2.75rem, 11vw, 9rem);
+    --t-monument-sm: clamp(2rem, 7vw, 4.5rem);
+
+    --lh-tight: 0.92;
+    --lh-heading: 1.08;
+    --lh-body: 1.55;
+    --lh-read: 1.68;
+
+    --track-monument: -0.04em;
+    --track-display: -0.02em;
+    --track-mono: 0.08em;
+
+    --hair: 1px;
+    --hair-heavy: 2px;
+
+    --t-swap: 120ms;
+    --t-plate: 420ms;
+    --t-route: 220ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+    --z-rail: 10;
+    --z-header: 100;
+    --z-modal: 1000;
+}
+
+[data-surface="marmore"] {
+    color-scheme: dark;
+
+    --ground: #0b0b0c;
+    --ink: #e8e2d4;
+    --stone: #8a8578;
+    --rule: #2a2a2c;
+    --rule-strong: #46464a;
+    --recess: #121214;
+
+    --seal: #c1121f;
+    --seal-on: #e8e2d4;
+    --seal-text: #e2564b;
+}
+
+[data-surface="papel"] {
+    color-scheme: light;
+
+    --ground: #ede7da;
+    --ink: #17161a;
+    --stone: #5a5346;
+    --rule: #cfc6b2;
+    --rule-strong: #a89e88;
+    --recess: #e2dbcb;
+
+    --seal: #c1121f;
+    --seal-on: #ede7da;
+    --seal-text: #c1121f;
+}
+
+[data-surface="oficina"] {
+    color-scheme: dark;
+
+    --ground: #141416;
+    --ink: #c9c6bf;
+    --stone: #84817a;
+    --rule: #26262a;
+    --rule-strong: #3d3d43;
+    --recess: #1b1b1e;
+
+    --seal: #c1121f;
+    --seal-on: #e8e2d4;
+    --seal-text: #e2564b;
+}

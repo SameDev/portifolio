@@ -63,14 +63,13 @@ export const useBlogPosts = () => {
                 params.tag = selectedTag.value;
             }
 
-            const response = await $fetch<BlogPostsResponse>("/api/blog/posts", {
+            const response = await $fetch<BlogPostsResponse>("/api/blog", {
                 params,
             });
 
             posts.value = response.posts;
             pagination.value = response.pagination;
 
-            // Extrair tags únicas
             const tags = new Set<string>();
             response.posts.forEach((post: BlogPost) => {
                 post.tags.forEach((tag) => tags.add(tag));

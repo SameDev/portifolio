@@ -1,10 +1,14 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
   devtools: { enabled: true },
   srcDir: "app/",
-  css: ["~/styles/core/_globals.scss"],
+  css: ["~/styles/main.scss"],
   modules: ["@nuxt/image", "@nuxtjs/seo"],
+  runtimeConfig: {
+    public: {
+      buildDate: new Date().toISOString(),
+    },
+  },
   app: {
     head: {
       htmlAttrs: {
@@ -27,7 +31,6 @@ export default defineNuxtConfig({
         { name: "author", content: "Samuel Conradt do Amaral" },
         { name: "robots", content: "index, follow" },
 
-        // Open Graph / Facebook
         { property: "og:type", content: "website" },
         { property: "og:url", content: "https://samuel.redstoneweb.com.br" },
         {
@@ -46,7 +49,6 @@ export default defineNuxtConfig({
         },
         { property: "og:locale", content: "pt_BR" },
 
-        // Twitter
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:url", content: "https://samuel.redstoneweb.com.br" },
         {
@@ -64,12 +66,29 @@ export default defineNuxtConfig({
           content: "https://samuel.redstoneweb.com.br/images/og-image.jpg",
         },
 
-        // Theme color
-        { name: "theme-color", content: "#ef233c" },
-        { name: "msapplication-TileColor", content: "#ef233c" },
+        { name: "theme-color", content: "#0b0b0c" },
+        { name: "msapplication-TileColor", content: "#0b0b0c" },
       ],
       link: [
         { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+        { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
+        { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16x16.png" },
+        { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-icon-180x180.png" },
+        { rel: "manifest", href: "/site.webmanifest" },
+        {
+          rel: "preload",
+          as: "font",
+          type: "font/woff2",
+          href: "/fonts/archivo-latin.woff2",
+          crossorigin: "anonymous",
+        },
+        {
+          rel: "preload",
+          as: "font",
+          type: "font/woff2",
+          href: "/fonts/azeret-mono-latin.woff2",
+          crossorigin: "anonymous",
+        },
         { rel: "canonical", href: "https://samuel.redstoneweb.com.br" },
       ],
     },

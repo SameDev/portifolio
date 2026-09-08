@@ -1,0 +1,37 @@
+@use "media" as *;
+
+@mixin marginal-type {
+    font-family: var(--face-mono);
+    font-size: var(--t-marginal);
+    font-weight: 500;
+    letter-spacing: var(--track-mono);
+    text-transform: uppercase;
+    color: var(--stone);
+    line-height: 1.4;
+}
+
+@mixin division-ticks($every: 48px) {
+    background-image: linear-gradient(
+        to bottom,
+        var(--rule-strong) 0 1px,
+        transparent 1px 100%
+    );
+    background-size: 10px $every;
+    background-repeat: repeat-y;
+    background-position: left top;
+}
+
+@mixin rail-column {
+    width: var(--rail);
+    flex: 0 0 var(--rail);
+
+    @include tablet {
+        width: var(--rail-tablet);
+        flex-basis: var(--rail-tablet);
+    }
+
+    @include upto-mobile {
+        width: 100%;
+        flex-basis: auto;
+    }
+}
