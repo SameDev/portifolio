@@ -11,6 +11,9 @@ export default defineNuxtConfig({
     name: "Samuel Conradt",
     defaultLocale: "pt-BR",
   },
+  build: {
+    transpile: ["@vscode/markdown-it-katex"],
+  },
   schemaOrg: {
     identity: {
       type: "Person",
