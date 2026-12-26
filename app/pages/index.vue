@@ -281,7 +281,7 @@ const marcarGesto = () => (ultimoGesto = performance.now());
 const vigiarDescanso = () => {
     const parado = performance.now() - ultimoGesto > 75000;
     const livre = !visiveis.value.length && !menuAberto.value && !avatar.value?.emJogo && !abertura.value && !telaAzul.value;
-    if (parado && livre && !document.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches) bolhas.value = true;
+    if (parado && livre && document.hasFocus() && !matchMedia("(prefers-reduced-motion: reduce)").matches) bolhas.value = true;
 };
 
 const acordar = () => {

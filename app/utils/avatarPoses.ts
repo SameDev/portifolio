@@ -184,23 +184,63 @@ export const segurarBola = (pose: Pose, carga: number, solto: number): Pose => {
 export const tocaAgua = (acao: Acao) =>
     acao === "entrada" ? [QUEDA] : acao === "comemora" ? [0.74, 1.66] : acao === "mergulho" ? [0.88] : [];
 
-export const posar = (t: number, acao: Acao | null, s: number): Pose => {
-    const base = parado(t);
-    if (!acao) return base;
-    const alvo = poses[acao](s, base);
-    const entra = acao === "entrada" ? 1 : suavizar(s / 0.32);
-    const peso = acao === "mergulho" ? entra : entra * suavizar((duracoes[acao] - s) / 0.38);
-    const misturar = (de: number, ate: number) => de + (ate - de) * peso;
-    const nomes = new Set([...Object.keys(base.ossos), ...Object.keys(alvo.ossos)]);
+const misturarPoses = (de: Pose, ate: Pose, peso: number): Pose => {
+    const misturar = (a: number, b: number) => a + (b - a) * peso;
+    const nomes = new Set([...Object.keys(de.ossos), ...Object.keys(ate.ossos)]);
     return {
-        lado: misturar(base.lado, alvo.lado),
-        altura: misturar(base.altura, alvo.altura),
+        lado: misturar(de.lado, ate.lado),
+        altura: misturar(de.altura, ate.altura),
         ossos: Object.fromEntries(
             [...nomes].map((nome): [string, Giro] => {
-                const [ax, ay, az] = base.ossos[nome] ?? [0, 0, 0];
-                const [bx, by, bz] = alvo.ossos[nome] ?? [0, 0, 0];
+                const [ax, ay, az] = de.ossos[nome] ?? [0, 0, 0];
+                const [bx, by, bz] = ate.ossos[nome] ?? [0, 0, 0];
                 return [nome, [misturar(ax, bx), misturar(ay, by), misturar(az, bz)]];
             }),
         ),
+    };
+};
+
+export const posar = (t: number, acao: Acao | null, s: number): Pose => {
+    const base = parado(t);
+    if (!acao) return base;
+    const entra = acao === "entrada" ? 1 : suavizar(s / 0.32);
+    const peso = acao === "mergulho" ? entra : entra * suavizar((duracoes[acao] - s) / 0.38);
+    return misturarPoses(base, poses[acao](s, base), peso);
+};
+
+export const adormecer = (pose: Pose, t: number, sono: number): Pose => {
+    if (sono <= 0) return pose;
+    const respira = Math.sin(t * 1.15);
+    const coxa = 2.27 * sono;
+    const sentado = misturarPoses(
+        pose,
+        {
+            lado: 0,
+            altura: 0,
+            ossos: {
+                ...dedos(1.4),
+                Spine: [0.2 + 0.02 * respira, 0, -0.05],
+                Chest: [0.1 + 0.03 * respira, 0, -0.06],
+                Head: [0.02 + 0.05 * respira, 0.12, -0.36],
+                LeftUpperArm: [0, -1.15, -0.5],
+                RightUpperArm: [0, 1.15, 0.5],
+                LeftLowerArm: [0, -1.05, 0],
+                RightLowerArm: [0, 1.05, 0],
+            },
+        },
+        sono,
+    );
+    return {
+        lado: sentado.lado,
+        altura: pose.altura * (1 - sono) - COXA * (1 - Math.cos(coxa)),
+        ossos: {
+            ...sentado.ossos,
+            LeftUpperLeg: [-coxa, 0, 0.05],
+            RightUpperLeg: [-coxa, 0, -0.05],
+            LeftLowerLeg: [coxa, 0, 0],
+            RightLowerLeg: [coxa, 0, 0],
+            LeftFoot: [0, 0.18, -0.05],
+            RightFoot: [0, -0.18, 0.05],
+        },
     };
 };

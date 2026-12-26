@@ -10,6 +10,7 @@ const pontos = ref(0);
 const chances = ref(CHANCES);
 const ganho = ref("");
 const recordeNovo = ref(false);
+const dormindo = ref(false);
 const { tocar } = useSom();
 const { desbloquear } = useConquistas();
 const { recordes, registrar } = useRecordes();
@@ -33,6 +34,9 @@ let ultimoMouse = -100;
 let proximaOlhada = 6;
 let proximaPiscada = 2;
 let cumprimentos = 0;
+let sono = 0;
+let cochilo = 0;
+let dormiuEm = 0;
 let insistencia: number[] = [];
 let cabecaAlvo = 1;
 let cabeca = 1;
@@ -180,7 +184,7 @@ const poseDoJogo = (pose: Pose) => {
 
 const desenhar = (agora: number) => {
     quadro = requestAnimationFrame(desenhar);
-    if (props.calmo && agora - anterior < 30) return;
+    if ((props.calmo || dormindo.value) && agora - anterior < 30) return;
     const passo = Math.min((agora - anterior) / 1000, 0.05);
     anterior = agora;
     tempo += passo;
@@ -200,6 +204,8 @@ const desenhar = (agora: number) => {
         }
     }
     andarJogo(passo);
+    const deitar = dormindo.value && !acao && !quadra;
+    sono = Math.min(1, Math.max(0, sono + (deitar ? passo / 1.8 : -passo / 0.7)));
     if (tempo - ultimoMouse > 5 && tempo > proximaOlhada) {
         alvo.x = (Math.random() - 0.5) * 0.9;
         alvo.y = (Math.random() - 0.4) * 0.25;
@@ -211,9 +217,9 @@ const desenhar = (agora: number) => {
     olhar.y += (alvo.y - olhar.y) * ritmo;
     cabeca += (cabecaAlvo - cabeca) * (1 - Math.exp(-passo * 5));
     avatar?.pintar({
-        pose: poseDoJogo(posar(tempo, acao, tempo - inicio)),
-        olhar,
-        piscada: tempo > proximaPiscada,
+        pose: adormecer(poseDoJogo(posar(tempo, acao, tempo - inicio)), tempo, suavizar(sono)),
+        olhar: { x: olhar.x * (1 - sono), y: olhar.y * (1 - sono) },
+        piscada: sono > 0.35 || tempo > proximaPiscada,
         tempo,
         cabeca,
         quadra,
@@ -228,7 +234,8 @@ const alternar = () => {
         quadro = 0;
         chegou = true;
         cabeca = cabecaAlvo;
-        avatar.pintar({ pose: posar(0, null, 0), olhar: { x: 0, y: 0 }, piscada: false, tempo: 0, cabeca, quadra: null });
+        sono = dormindo.value ? 1 : 0;
+        avatar.pintar({ pose: adormecer(posar(0, null, 0), 0, sono), olhar: { x: 0, y: 0 }, piscada: dormindo.value, tempo: 0, cabeca, quadra: null });
         pronto.value = props.rodando || pronto.value;
         return;
     }
@@ -245,6 +252,37 @@ const alternar = () => {
         cancelAnimationFrame(quadro);
         quadro = 0;
     }
+};
+
+const dormir = () => {
+    clearTimeout(cochilo);
+    if (dormindo.value || !chegou || fase.value !== "fora") return;
+    dormindo.value = true;
+    dormiuEm = performance.now();
+    fila.length = 0;
+    if (semMovimento()) alternar();
+};
+
+const acordar = () => {
+    clearTimeout(cochilo);
+    if (!dormindo.value) return;
+    dormindo.value = false;
+    if (semMovimento()) alternar();
+    else if (performance.now() - dormiuEm > 10000) cochilo = window.setTimeout(() => pedir("aceno"), 800);
+};
+
+const aoDesfocar = () => {
+    desistir();
+    clearTimeout(cochilo);
+    cochilo = window.setTimeout(dormir, 1000);
+};
+
+const aoTrocarDeAba = () => {
+    if (document.hidden) {
+        dormir();
+        if (dormindo.value) sono = 1;
+    } else if (document.hasFocus()) acordar();
+    alternar();
 };
 
 const mergulhar = () => {
@@ -346,29 +384,32 @@ watch(
 
 onMounted(() => {
     espera = window.setTimeout(() => void carregarModelo(), 350);
-    document.addEventListener("visibilitychange", alternar);
+    document.addEventListener("visibilitychange", aoTrocarDeAba);
+    addEventListener("focus", acordar);
     addEventListener("pointermove", aoMover, { passive: true });
     addEventListener("pointerdown", aoApertar, { passive: true });
     addEventListener("keydown", aoTeclar);
     addEventListener("keyup", aoSoltarTecla);
     addEventListener("pointerup", soltar);
     addEventListener("pointercancel", desistir);
-    addEventListener("blur", desistir);
+    addEventListener("blur", aoDesfocar);
 });
 
 onBeforeUnmount(() => {
     desmontado = true;
     clearTimeout(espera);
+    clearTimeout(cochilo);
     cancelAnimationFrame(quadro);
     observador?.disconnect();
-    document.removeEventListener("visibilitychange", alternar);
+    document.removeEventListener("visibilitychange", aoTrocarDeAba);
+    removeEventListener("focus", acordar);
     removeEventListener("pointermove", aoMover);
     removeEventListener("pointerdown", aoApertar);
     removeEventListener("keydown", aoTeclar);
     removeEventListener("keyup", aoSoltarTecla);
     removeEventListener("pointerup", soltar);
     removeEventListener("pointercancel", desistir);
-    removeEventListener("blur", desistir);
+    removeEventListener("blur", aoDesfocar);
     avatar?.desmontar();
 });
 
@@ -381,6 +422,7 @@ defineExpose({ recomecar, jogar, mergulhar, alternarCabeca, dancar, emJogo });
 <template>
     <div class="avatar" :class="{ 'is-pronto': pronto, 'is-quadra': fase !== 'fora' }">
         <canvas ref="tela" aria-hidden="true" />
+        <p v-if="dormindo && pronto" class="avatar__sono" aria-hidden="true"><i>z</i><i>z</i><i>z</i></p>
         <button v-if="pronto && fase === 'fora'" class="avatar__toque" type="button" aria-label="Cumprimentar o Samuel em 3D" data-som="nenhum" @click="cumprimentar" />
         <div v-if="fase === 'jogando'" class="avatar__placar">
             <p class="avatar__pontos">
@@ -451,6 +493,64 @@ defineExpose({ recomecar, jogar, mergulhar, alternarCabeca, dancar, emJogo });
     inset: 24% 34% 13%;
     border-radius: 40px;
     cursor: pointer;
+}
+
+.avatar__sono {
+    position: absolute;
+    top: 50%;
+    left: 60%;
+    font-weight: 300;
+    text-shadow: var(--sombra-texto);
+
+    i {
+        position: absolute;
+        font-size: clamp(1.25rem, 3vh, 2rem);
+        font-style: normal;
+        line-height: 1;
+    }
+
+    i:nth-child(2) {
+        translate: 0.7em -0.8em;
+        scale: 1.25;
+    }
+
+    i:nth-child(3) {
+        translate: 1.6em -1.9em;
+        scale: 1.55;
+    }
+
+    @include motion-ok {
+        i {
+            opacity: 0;
+            animation: sonhar 3.6s linear 1.6s infinite;
+        }
+
+        i:nth-child(2) {
+            animation-delay: 2.1s;
+        }
+
+        i:nth-child(3) {
+            animation-delay: 2.6s;
+        }
+    }
+}
+
+@keyframes sonhar {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    20%,
+    55% {
+        opacity: 0.9;
+    }
+
+    85%,
+    100% {
+        opacity: 0;
+        transform: translate(6px, -22px);
+    }
 }
 
 .avatar.is-quadra {
