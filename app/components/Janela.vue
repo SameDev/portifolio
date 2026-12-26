@@ -1,33 +1,12 @@
 <script setup lang="ts">
-defineProps<{ titulo: string; acoes?: boolean; ampliada?: boolean }>();
-defineEmits<{ minimizar: []; ampliar: []; fechar: [] }>();
+defineProps<{ titulo: string }>();
 </script>
 
 <template>
     <div class="janela">
-        <div class="janela__barra" @dblclick="acoes && $emit('ampliar')">
+        <div class="janela__barra">
             <span class="janela__titulo">{{ titulo }}</span>
-            <span v-if="acoes" class="janela__botoes">
-                <button type="button" aria-label="Mandar janela para o fundo" data-som="nenhum" @click.stop="$emit('minimizar')">
-                    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 8.5h7" /></svg>
-                </button>
-                <button
-                    type="button"
-                    :aria-label="ampliada ? 'Restaurar janela' : 'Ampliar janela'"
-                    data-som="nenhum"
-                    @click.stop="$emit('ampliar')"
-                >
-                    <svg viewBox="0 0 12 12" aria-hidden="true">
-                        <path :d="ampliada ? 'M2.5 4.5h5v5h-5zM4.5 4.5v-2h5v5h-2' : 'M2.5 2.5h7v7h-7z'" />
-                    </svg>
-                </button>
-                <button type="button" aria-label="Fechar janela" data-som="nenhum" @click.stop="$emit('fechar')">
-                    <svg class="janela__fechar" viewBox="0 0 12 12" aria-hidden="true">
-                        <path d="M3 3l6 6M9 3L3 9" />
-                    </svg>
-                </button>
-            </span>
-            <span v-else class="janela__botoes" aria-hidden="true">
+            <span class="janela__botoes" aria-hidden="true">
                 <svg viewBox="0 0 12 12"><path d="M2.5 8.5h7" /></svg>
                 <svg viewBox="0 0 12 12"><path d="M2.5 2.5h7v7h-7z" /></svg>
                 <svg class="janela__fechar" viewBox="0 0 12 12">
@@ -45,7 +24,15 @@ defineEmits<{ minimizar: []; ampliar: []; fechar: [] }>();
 @use "../styles/mixins/glass" as *;
 
 .janela {
+    --stone: #a9b6ca;
+    --blue-text: #5cb8ff;
+    --green: #6fe04a;
+    --vermelho: #ff9d8a;
+    --glass-title: linear-gradient(180deg, rgb(96 110 134), rgb(50 60 78) 12%, rgb(26 32 44) 48%, rgb(6 8 13) 52%, rgb(9 15 27) 84%, rgb(20 62 118));
+
     @include glass;
+
+    color: #eef3fa;
 
     display: flex;
     flex-direction: column;
@@ -71,6 +58,7 @@ defineEmits<{ minimizar: []; ampliar: []; fechar: [] }>();
     font-size: 0.875rem;
     line-height: 1.3;
     text-overflow: ellipsis;
+    color: #eef3fa;
     text-shadow: 0 1px 3px rgb(0 0 0 / 0.9);
     white-space: nowrap;
 }
@@ -95,25 +83,6 @@ defineEmits<{ minimizar: []; ampliar: []; fechar: [] }>();
 
         & + svg {
             border-left: var(--hair) solid rgb(170 200 240 / 0.24);
-        }
-    }
-
-    button {
-        display: block;
-        transition: filter 200ms ease;
-
-        & + button {
-            border-left: var(--hair) solid rgb(170 200 240 / 0.24);
-        }
-
-        &:focus-visible {
-            outline-offset: -2px;
-        }
-
-        @media (hover: hover) {
-            &:hover {
-                filter: brightness(1.6) drop-shadow(0 0 6px #4aa8ff);
-            }
         }
     }
 

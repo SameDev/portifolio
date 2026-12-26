@@ -22,10 +22,10 @@
                     deriva 26s ease-in-out 1600ms infinite alternate;
             }
         }
-        background: var(--ground) url("/images/feixes.webp") center / cover no-repeat;
+        background: var(--ground) var(--fundo) center / cover no-repeat;
 
         @include upto-mobile {
-            background-image: url("/images/feixes-celular.webp");
+            background-image: var(--fundo-celular);
         }
     }
 
@@ -163,7 +163,7 @@
     border: var(--hair) solid rgb(92 184 255 / 0.5);
     border-radius: 999px;
     background: rgb(22 104 200 / 0.28);
-    color: #cfe8ff;
+    color: var(--ink);
     font-size: var(--t-marginal);
     line-height: 1.5;
 }
@@ -213,6 +213,12 @@
         opacity: 0.5;
         cursor: not-allowed;
     }
+}
+
+[data-tema="claro"] .action:not(.action--seal, .action--quiet) {
+    border-color: rgb(12 84 140 / 0.45);
+    background: linear-gradient(180deg, #fff, #e6f5fc 49%, #c3e4f4 50%, #e2f5fc);
+    box-shadow: inset 0 1px 0 #fff, 0 3px 9px rgb(4 60 110 / 0.22);
 }
 
 .action--seal {

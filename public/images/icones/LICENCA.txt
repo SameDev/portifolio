@@ -1,0 +1,2 @@
+Icones do conjunto Oxygen, do KDE (https://invent.kde.org/frameworks/oxygen-icons).
+Licenca: GNU LGPL 3 ou posterior. Alteracao feita aqui: redimensionados para 96x96 e convertidos para WebP.

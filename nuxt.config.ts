@@ -1,3 +1,5 @@
+import { contato, descricao, siteUrl } from "./app/utils/perfil";
+
 export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
   devtools: { enabled: true },
@@ -5,9 +7,42 @@ export default defineNuxtConfig({
   css: ["~/styles/main.scss"],
   modules: ["@nuxt/image", "@nuxtjs/seo"],
   site: {
-    url: "https://samuel.redstoneweb.com.br",
+    url: siteUrl,
     name: "Samuel Conradt",
     defaultLocale: "pt-BR",
+  },
+  schemaOrg: {
+    identity: {
+      type: "Person",
+      name: "Samuel Conradt",
+      alternateName: "Samuel Conradt do Amaral",
+      description: descricao,
+      url: siteUrl,
+      image: `${siteUrl}/images/foto-perfil.jpg`,
+      jobTitle: "Engenheiro de IA e desenvolvedor full stack",
+      email: contato.email,
+      worksFor: { "@type": "Organization", name: "Redstone Web", url: "https://www.redstoneweb.com.br" },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Criciúma",
+        addressRegion: "SC",
+        addressCountry: "BR",
+      },
+      knowsAbout: [
+        "Agentes de IA",
+        "Engenharia de IA",
+        "Modelos de linguagem",
+        "Sistemas de recomendação",
+        "NestJS",
+        "Rust",
+        "Python",
+        "TypeScript",
+        "Angular",
+        "Vue.js",
+        "PostgreSQL",
+      ],
+      sameAs: [contato.linkedin, contato.github, contato.instagram],
+    },
   },
   sitemap: {
     sources: ["/api/__sitemap__/urls"],
@@ -28,57 +63,25 @@ export default defineNuxtConfig({
         lang: "pt-BR",
       },
       titleTemplate: "%s",
+      script: [
+        {
+          tagPosition: "head",
+          tagPriority: "critical",
+          innerHTML:
+            'try{var d=document.documentElement;if(localStorage.getItem("tema")==="claro")d.dataset.tema="claro";if(location.pathname==="/"&&!location.hash&&!localStorage.getItem("abertura")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.abertura="sim"}catch(e){}',
+        },
+      ],
       charset: "utf-8",
       viewport: "width=device-width, initial-scale=1",
       title: "Samuel Conradt do Amaral",
       meta: [
-        {
-          name: "description",
-          content:
-            "Engenheiro de IA e desenvolvedor full stack em Criciúma, SC. Agentes com ferramentas, limites e testes, e o sistema em volta: API, banco e tela.",
-        },
-        {
-          name: "keywords",
-          content:
-            "engenheiro de ia, desenvolvedor full stack, agentes de ia, nestjs, rust, python, angular, vue.js, typescript, criciúma, samuel conradt",
-        },
+        { name: "description", content: descricao },
         { name: "author", content: "Samuel Conradt do Amaral" },
-        { name: "robots", content: "index, follow" },
-
         { property: "og:type", content: "website" },
-        { property: "og:url", content: "https://samuel.redstoneweb.com.br" },
-        {
-          property: "og:title",
-          content:
-            "Samuel Conradt | Engenheiro de IA e desenvolvedor full stack",
-        },
-        {
-          property: "og:description",
-          content:
-            "Engenheiro de IA e desenvolvedor full stack em Criciúma, SC. Agentes com ferramentas, limites e testes, e o sistema em volta: API, banco e tela.",
-        },
-        {
-          property: "og:image",
-          content: "https://samuel.redstoneweb.com.br/images/og-image.jpg",
-        },
         { property: "og:locale", content: "pt_BR" },
-
+        { property: "og:image", content: `${siteUrl}/images/og-image.jpg` },
+        { property: "og:image:alt", content: "Área de trabalho do site de Samuel Conradt, com um boneco 3D dele sobre a água" },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:url", content: "https://samuel.redstoneweb.com.br" },
-        {
-          name: "twitter:title",
-          content:
-            "Samuel Conradt | Engenheiro de IA e desenvolvedor full stack",
-        },
-        {
-          name: "twitter:description",
-          content:
-            "Engenheiro de IA e desenvolvedor full stack em Criciúma, SC. Agentes com ferramentas, limites e testes, e o sistema em volta: API, banco e tela.",
-        },
-        {
-          name: "twitter:image",
-          content: "https://samuel.redstoneweb.com.br/images/og-image.jpg",
-        },
 
         { name: "theme-color", content: "#04070d" },
         { name: "msapplication-TileColor", content: "#04070d" },

@@ -9,18 +9,13 @@ import "katex/dist/katex.min.css";
 
 const route = useRoute();
 
-const caminhoCanonico = computed(() =>
-    route.path
+const enderecoCanonico = computed(() => {
+    const caminho = route.path
         .replace(/^\/blog\/\d{4}\/\d{2}\/\d{2}\/(?=.)/, "/blog/")
-        .replace(/\/$/, ""),
-);
-
-useHead({
-    link: [
-        {
-            rel: "canonical",
-            href: () => `https://samuel.redstoneweb.com.br${caminhoCanonico.value}`,
-        },
-    ],
+        .replace(/\/$/, "");
+    return `${siteUrl}${caminho}`;
 });
+
+useHead({ link: [{ rel: "canonical", href: () => enderecoCanonico.value }] });
+useSeoMeta({ ogUrl: () => enderecoCanonico.value });
 </script>

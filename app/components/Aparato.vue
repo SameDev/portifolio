@@ -43,7 +43,7 @@ const submitSearch = () => {
                         type="search"
                         placeholder="Buscar no blog"
                     />
-                    <button type="submit" aria-label="Buscar no volume">
+                    <button type="submit" aria-label="Buscar">
                         <Mark name="arrow-right" :size="13" />
                     </button>
                 </div>

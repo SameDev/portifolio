@@ -6,7 +6,6 @@ const { renderMarkdown } = useMarkdownContent();
 interface Autor {
     id: string;
     name: string;
-    email: string;
 }
 
 interface PostCompleto {
@@ -38,6 +37,7 @@ const formatarData = (iso: string) =>
         day: "2-digit",
         month: "long",
         year: "numeric",
+        timeZone: "America/Sao_Paulo",
     });
 
 const minutos = computed(() => {
@@ -46,18 +46,45 @@ const minutos = computed(() => {
     return Math.max(1, Math.round(palavras / 220));
 });
 
-watchEffect(() => {
-    if (!post.value) return;
-    useSeoMeta({
-        title: `${post.value.title} | Samuel Conradt`,
-        description: post.value.excerpt ?? undefined,
-        ogTitle: post.value.title,
-        ogDescription: post.value.excerpt ?? undefined,
-        ogImage: post.value.coverImage ?? undefined,
-        articlePublishedTime: post.value.publishedAt,
-        articleModifiedTime: post.value.updatedAt,
-    });
+const comNome = (titulo: string) => (titulo.length > 45 ? titulo : `${titulo} | Samuel Conradt`);
+
+useSeoMeta({
+    title: () => (post.value ? comNome(post.value.title) : "Texto não encontrado | Samuel Conradt"),
+    description: () => post.value?.excerpt ?? undefined,
+    ogType: () => (post.value ? "article" : "website"),
+    ogImage: () => post.value?.coverImage ?? `${siteUrl}/images/og-image.jpg`,
+    ogImageAlt: () => post.value?.title,
+    articlePublishedTime: () => post.value?.publishedAt,
+    articleModifiedTime: () => post.value?.updatedAt,
 });
+
+if (post.value) {
+    const { title, excerpt, coverImage, publishedAt, updatedAt, tags } = post.value;
+    useSchemaOrg([
+        defineArticle({
+            "@type": "BlogPosting",
+            headline: title,
+            description: excerpt ?? undefined,
+            image: coverImage ?? `${siteUrl}/images/og-image.jpg`,
+            datePublished: publishedAt,
+            dateModified: updatedAt,
+            keywords: tags,
+            inLanguage: "pt-BR",
+            author: { "@id": `${siteUrl}/#identity` },
+        }),
+        defineBreadcrumb({
+            itemListElement: [
+                { name: "Início", item: "/" },
+                { name: "Blog", item: "/blog" },
+                { name: title, item: `/blog/${props.slug}` },
+            ],
+        }),
+    ]);
+} else {
+    useSeoMeta({ robots: "noindex, follow" });
+    const evento = useRequestEvent();
+    if (evento) setResponseStatus(evento, error.value?.statusCode ?? 404);
+}
 </script>
 
 <template>
@@ -66,7 +93,7 @@ watchEffect(() => {
             <div class="plate__body">
                 <h1 class="plate-title">Texto não encontrado</h1>
                 <p class="ausente">
-                    Este texto não existe ou saiu do ar.
+                    Ele não existe ou saiu do ar. Os outros estão no blog.
                 </p>
                 <NuxtLink class="action" to="/blog">
                     <Mark name="arrow-left" :size="13" />

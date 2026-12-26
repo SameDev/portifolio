@@ -12,6 +12,9 @@ const alvo = (hash: string, behavior: ScrollBehavior) => {
 
 export default <RouterConfig>{
     scrollBehavior(to, from, posicaoSalva) {
+        const painel = semBarra(to.path) === "";
+        if (painel && semBarra(from.path) === "") return false;
+
         if (from === START_LOCATION) {
             return posicaoSalva ?? alvo(to.hash, "instant");
         }

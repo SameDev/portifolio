@@ -2,6 +2,7 @@
 defineProps<{
     id: string;
     titulo: string;
+    genero: string;
     situacao: string;
     resumo: string;
     pontos: string[];
@@ -13,12 +14,13 @@ defineProps<{
 </script>
 
 <template>
-    <article :id="id" class="ficha" data-luz>
+    <article class="ficha">
         <header class="ficha__topo">
             <h3 class="ficha__titulo">{{ titulo }}</h3>
             <p class="ficha__situacao">{{ situacao }}</p>
-            <Janela v-if="imagem" class="ficha__janela" :titulo="titulo">
+            <Janela class="ficha__janela" :titulo="titulo">
                 <img
+                    v-if="imagem"
                     :src="imagem"
                     width="1200"
                     height="750"
@@ -26,6 +28,7 @@ defineProps<{
                     loading="lazy"
                     decoding="async"
                 />
+                <TelaProjeto v-else :projeto="id" />
             </Janela>
         </header>
 
@@ -56,29 +59,23 @@ defineProps<{
 </template>
 
 <style scoped lang="scss">
-@use "../styles/mixins/glass" as *;
 @use "../styles/mixins/media" as *;
 
 .ficha {
-    --luz: 420px;
-    --luz-forca: 0.1;
-
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.3fr);
     gap: var(--div-2) var(--div-6);
-    padding: var(--div-6) var(--div-4);
-    scroll-margin-top: 72px;
-
-    & + & {
-        border-top: var(--hair) solid var(--rule);
-    }
+    padding: var(--div-4);
+    border: var(--hair) solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--item);
 
     @include upto-tablet {
         grid-template-columns: minmax(0, 1fr);
     }
 
     @include upto-mobile {
-        padding: var(--div-4) 20px;
+        padding: 20px 16px;
     }
 }
 
@@ -101,9 +98,7 @@ defineProps<{
 }
 
 .ficha__janela {
-    @include abrir-ao-rolar;
-
-    max-width: 380px;
+    max-width: 460px;
     margin-top: var(--div-3);
 
     img {
@@ -128,7 +123,7 @@ defineProps<{
     li {
         position: relative;
         padding-left: 22px;
-        color: #c5d0e0;
+        color: var(--texto-2);
         line-height: 1.55;
 
         &::before {

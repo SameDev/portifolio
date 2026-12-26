@@ -19,8 +19,7 @@ const posts = computed(
     () => (data.value?.posts as unknown as BlogPost[]) || [],
 );
 
-const linkDoPost = (post: BlogPost) =>
-    `/blog/${year.value}/${month.value}/${day.value}/${post.slug}`;
+const linkDoPost = (post: BlogPost) => `/blog/${post.slug}`;
 
 useSeoMeta({
     title: `Textos de ${dataCurta.value} | Samuel Conradt`,
@@ -43,7 +42,7 @@ useSeoMeta({
 
                 <p v-if="pending" class="caderno__estado">Carregando os textos…</p>
                 <p v-else-if="error" class="caderno__estado">
-                    Não deu para carregar os textos agora.
+                    Não consegui carregar os textos.
                 </p>
                 <p v-else-if="!posts.length" class="caderno__estado">
                     Nenhum texto publicado nesta data.

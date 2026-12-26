@@ -1,8 +1,21 @@
 export default defineNuxtPlugin(() => {
     const { preparar, tocar, lerPreferencia } = useSom();
+    const { lerTema } = useTema();
+    const { ler: lerConquistas } = useConquistas();
+    const { ler: lerRecordes } = useRecordes();
     const route = useRoute();
 
-    onNuxtReady(lerPreferencia);
+    onNuxtReady(() => {
+        lerPreferencia();
+        lerTema();
+        lerConquistas();
+        lerRecordes();
+        console.log(
+            "%cOi, dev.%c\nA água é um fragment shader e o boneco é three.js animado osso por osso.\nO menu Iniciar aceita uns comandos que não estão na lista. Tente: tela azul",
+            "font-size:20px;color:#5cb8ff",
+            "font-size:13px",
+        );
+    });
 
     addEventListener("pointerdown", preparar, { once: true, passive: true });
 

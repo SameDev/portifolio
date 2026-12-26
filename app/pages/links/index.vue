@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { NuxtLink } from "#components";
 
-useHead({
+useSeoMeta({
     title: "Links | Samuel Conradt",
-    meta: [{ name: "robots", content: "index, follow" }],
+    description:
+        "GitHub, LinkedIn, Instagram e WhatsApp de Samuel Conradt, e o caminho para pedir orçamento pela Redstone Web.",
 });
 
 const pessoais = [
@@ -66,8 +67,8 @@ const pessoais = [
                 <section class="desvio">
                     <p class="desvio__label">Serviço e orçamento</p>
                     <p class="desvio__texto">
-                        Site, sistema ou agente de IA para a sua empresa é pela
-                        Redstone Web, minha empresa.
+                        Se a sua empresa precisa de site, sistema ou agente de IA,
+                        fale comigo pela Redstone Web.
                     </p>
                     <a
                         class="action action--seal"

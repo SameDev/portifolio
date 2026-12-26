@@ -25,11 +25,11 @@ export default defineEventHandler(async (event) => {
         createdAt: true,
         updatedAt: true,
         tags: true,
+        category: true,
         author: {
           select: {
             id: true,
             name: true,
-            email: true,
           },
         },
       },

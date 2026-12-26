@@ -36,15 +36,10 @@ const formatarData = (iso: string) =>
         day: "2-digit",
         month: "2-digit",
         year: "numeric",
+        timeZone: "America/Sao_Paulo",
     });
 
-const linkDoPost = (post: BlogPost) => {
-    const date = new Date(post.publishedAt);
-    const ano = date.getFullYear();
-    const mes = String(date.getMonth() + 1).padStart(2, "0");
-    const dia = String(date.getDate()).padStart(2, "0");
-    return `/blog/${ano}/${mes}/${dia}/${post.slug}`;
-};
+const linkDoPost = (post: BlogPost) => `/blog/${post.slug}`;
 
 const irParaPagina = (nova: number) => {
     router.push({ query: { ...route.query, page: nova } });
@@ -53,7 +48,7 @@ const irParaPagina = (nova: number) => {
 useSeoMeta({
     title: "Blog | Samuel Conradt",
     description:
-        "Textos sobre engenharia de software, inteligência artificial e arquitetura, escritos por Samuel Conradt do Amaral.",
+        "Textos de Samuel Conradt sobre inteligência artificial, sistemas de recomendação, software e carreira em tecnologia.",
 });
 </script>
 
@@ -64,8 +59,8 @@ useSeoMeta({
                 <header class="volume__head">
                     <h1 class="plate-title volume__title">Blog</h1>
                     <p class="volume__sub">
-                        Engenharia de software, inteligência artificial e
-                        arquitetura.
+                        Escrevo sobre inteligência artificial, software e carreira em
+                        tecnologia.
                     </p>
                 </header>
 
@@ -80,12 +75,11 @@ useSeoMeta({
                 <p v-if="pending" class="volume__estado">Carregando os textos…</p>
 
                 <p v-else-if="error" class="volume__estado">
-                    Não deu para carregar os textos agora. Recarregue a página em
-                    alguns instantes.
+                    Não consegui carregar os textos. Tente de novo daqui a pouco.
                 </p>
 
                 <p v-else-if="!posts.length" class="volume__estado">
-                    Nenhum texto encontrado. Tente outra busca ou limpe o filtro.
+                    Não achei nenhum texto. Tente outra busca ou limpe o filtro.
                 </p>
 
                 <template v-else>

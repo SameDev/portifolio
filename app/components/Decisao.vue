@@ -21,7 +21,7 @@ const casos: Caso[] = [
         passos: [
             {
                 nome: "O modelo escolhe a ferramenta",
-                texto: "Ele não grava nada. Só propõe uma chamada com os dados que entendeu.",
+                texto: "Ele ainda não grava nada, só monta a chamada com o que entendeu.",
                 codigo: 'register_sale({\n  totalAmount: 250,\n  paymentMethod: "PIX",\n  clientNameOrId: "Pedro"\n})',
             },
             {
@@ -41,12 +41,12 @@ const casos: Caso[] = [
         passos: [
             {
                 nome: "O modelo escolhe a ferramenta",
-                texto: "Pode ser 4.000 mesmo. Pode ser um 400 que o áudio entendeu errado.",
+                texto: "Pode ser 4.000 mesmo, ou um 400 que saiu errado na transcrição do áudio.",
                 codigo: 'register_sale({\n  totalAmount: 4000,\n  clientNameOrId: "João"\n})',
             },
             {
                 nome: "O código segura",
-                texto: "Valor a partir de R$ 2.000 pede confirmação. A regra está no código, não no prompt.",
+                texto: "A partir de R$ 2.000 precisa confirmar. A regra fica no código, então não depende de o modelo lembrar dela.",
                 codigo: "needs_confirmation",
             },
             {
@@ -62,12 +62,12 @@ const casos: Caso[] = [
         passos: [
             {
                 nome: "Reconhece sem IA",
-                texto: "Pedido simples vira comando direto. O modelo local levaria uns 15 segundos por chamada.",
+                texto: "Pedido simples vira comando direto, porque o modelo local levaria uns 15 segundos por chamada.",
                 codigo: 'PlayTrack("Back in Black")',
             },
             {
                 nome: "Passa pelo mesmo controle",
-                texto: "Atalho não pula etapa: a permissão é conferida e a chamada fica registrada.",
+                texto: "Mesmo sem o modelo, a permissão é conferida e a chamada fica registrada.",
             },
             {
                 nome: "Toca em cerca de 2 segundos",
@@ -82,12 +82,12 @@ const casos: Caso[] = [
         passos: [
             {
                 nome: "O modelo pede a leitura",
-                texto: "Ele pode pedir qualquer caminho. Pedir não quer dizer conseguir.",
+                texto: "Ele pode pedir qualquer caminho. Quem libera é o código.",
                 codigo: 'filesystem.read_file({\n  path: "/etc/shadow"\n})',
             },
             {
                 nome: "O código confere a pasta",
-                texto: "Só valem as pastas liberadas. Atalho que aponta para fora delas também é recusado.",
+                texto: "Só passam as pastas liberadas. Atalho que aponta para fora delas também é recusado.",
                 codigo: "FILE_PATH_NOT_ALLOWED",
             },
             {
@@ -99,10 +99,11 @@ const casos: Caso[] = [
     },
 ];
 
-const ativo = ref(1);
+const ativo = ref(0);
 const caso = computed(() => casos[ativo.value]);
 const abas = ref<HTMLButtonElement[]>([]);
 const { tocar } = useSom();
+const { desbloquear } = useConquistas();
 const INTERVALO = 430;
 let relogios: ReturnType<typeof setTimeout>[] = [];
 
@@ -112,7 +113,11 @@ const escolher = (indice: number) => {
     const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
     relogios = (casos[indice]?.passos ?? []).map((passo, ordem) =>
         setTimeout(
-            () => void tocar(passo.estado ?? "passo", passo.estado ? 1 : 1 + ordem * 0.12),
+            () => {
+                void tocar(passo.estado ?? "passo", passo.estado ? 1 : 1 + ordem * 0.12);
+                if (passo.estado === "espera") desbloquear("limite");
+                if (passo.estado === "negado") desbloquear("negado");
+            },
             semMovimento ? 0 : 90 + ordem * INTERVALO,
         ),
     );
@@ -194,11 +199,10 @@ const mover = (passo: number) => {
 
 .decisao {
     @include glass;
-    @include abrir-ao-rolar;
 
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
-    margin-top: var(--div-6);
+    margin-top: var(--div-4);
     overflow: hidden;
 
     @include upto-tablet {
@@ -238,8 +242,9 @@ const mover = (passo: number) => {
     }
 
     &[aria-selected="true"] {
+        color: #fff;
         border-color: rgb(124 192 255 / 0.65);
-        background: linear-gradient(180deg, rgb(59 148 238 / 0.5), rgb(31 108 198 / 0.46) 49%, rgb(13 74 152 / 0.6) 50%, rgb(31 127 224 / 0.5));
+        background: linear-gradient(180deg, rgb(59 148 238 / 0.8), rgb(31 108 198 / 0.8) 49%, rgb(13 74 152 / 0.9) 50%, rgb(31 118 208 / 0.85));
         box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
 
         .decisao__projeto {
@@ -272,7 +277,7 @@ const mover = (passo: number) => {
 }
 
 .decisao__passos {
-    min-height: 544px;
+    min-height: 500px;
     padding: var(--div-4) var(--div-4) var(--div-4) var(--div-3);
 
     @include upto-mobile {
@@ -367,11 +372,11 @@ const mover = (passo: number) => {
     }
 
     .passo--espera & {
-        --cor: #ffd166;
+        --cor: var(--amarelo);
     }
 
     .passo--negado & {
-        --cor: #ff9d8a;
+        --cor: var(--vermelho);
     }
 }
 

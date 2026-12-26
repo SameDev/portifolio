@@ -52,7 +52,7 @@ defineProps<{
     max-width: 68ch;
     margin-top: var(--div-2);
     line-height: 1.6;
-    color: #d4deeb;
+    color: var(--texto-2);
 }
 
 .registro__stack {
