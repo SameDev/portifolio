@@ -49,7 +49,7 @@ const minutos = computed(() => {
 watchEffect(() => {
     if (!post.value) return;
     useSeoMeta({
-        title: `${post.value.title} — Samuel Conradt do Amaral`,
+        title: `${post.value.title} | Samuel Conradt`,
         description: post.value.excerpt ?? undefined,
         ogTitle: post.value.title,
         ogDescription: post.value.excerpt ?? undefined,
@@ -64,41 +64,34 @@ watchEffect(() => {
     <div class="plate">
         <div v-if="error || !post" class="plate__frame">
             <div class="plate__body">
-                <h1 class="plate-title">Prancha não encontrada</h1>
+                <h1 class="plate-title">Texto não encontrado</h1>
                 <p class="ausente">
-                    Esta prancha não existe neste volume, ou foi despublicada.
+                    Este texto não existe ou saiu do ar.
                 </p>
                 <NuxtLink class="action" to="/blog">
                     <Mark name="arrow-left" :size="13" />
-                    Voltar ao sumário
+                    Voltar ao blog
                 </NuxtLink>
             </div>
         </div>
 
         <article v-else class="plate__frame post">
-            <Rail ticks>
-                <span class="rail__entry rail__plate-no">Prancha</span>
-                <time class="rail__entry" :datetime="post.publishedAt">
-                    {{ formatarData(post.publishedAt) }}
-                </time>
-                <span class="rail__entry" data-numeral>
-                    {{ minutos }} min de leitura
-                </span>
-                <span v-if="post.category" class="rail__entry rail__entry--stack">
-                    {{ post.category }}
-                </span>
-            </Rail>
-
             <div class="plate__body">
                 <NuxtLink class="post__back" to="/blog">
                     <Mark name="arrow-left" :size="13" />
-                    Sumário
+                    Blog
                 </NuxtLink>
 
                 <h1 class="post__title">{{ post.title }}</h1>
 
                 <p v-if="post.excerpt" class="post__excerpt">
                     {{ post.excerpt }}
+                </p>
+
+                <p class="post__meta">
+                    <time :datetime="post.publishedAt">{{ formatarData(post.publishedAt) }}</time>
+                    <span>{{ minutos }} min de leitura</span>
+                    <span v-if="post.category">{{ post.category }}</span>
                 </p>
 
                 <div class="rule post__rule" />
@@ -126,7 +119,7 @@ watchEffect(() => {
                     </p>
                     <NuxtLink class="action" to="/blog">
                         <Mark name="arrow-left" :size="13" />
-                        Voltar ao sumário
+                        Voltar ao blog
                     </NuxtLink>
                 </footer>
             </div>
@@ -146,15 +139,15 @@ watchEffect(() => {
 }
 
 .post {
-    grid-template-columns: var(--rail) minmax(0, 1fr);
+    max-width: 860px;
+}
 
-    :deep(.rail__entry) {
-        overflow-wrap: anywhere;
-    }
-
-    @include upto-mobile {
-        grid-template-columns: minmax(0, 1fr);
-    }
+.post__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px var(--div-3);
+    margin-top: var(--div-3);
+    color: var(--stone);
 }
 
 .post__back {
@@ -174,19 +167,16 @@ watchEffect(() => {
 
 .post__title {
     font-family: var(--face-display);
-    font-stretch: 74%;
-    font-weight: 700;
-    font-size: clamp(2.1rem, 5vw, 4rem);
+    font-weight: 300;
+    font-size: clamp(2rem, 4.4vw, 3.25rem);
     line-height: var(--lh-heading);
     letter-spacing: var(--track-display);
-    text-transform: uppercase;
     text-wrap: balance;
-    max-width: 20ch;
+    max-width: 24ch;
 }
 
 .post__excerpt {
     font-family: var(--face-read);
-    font-style: italic;
     font-size: var(--t-lead);
     line-height: var(--lh-read);
     color: var(--stone);
@@ -199,6 +189,10 @@ watchEffect(() => {
 }
 
 .post__capa {
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #12498c;
+    isolation: isolate;
     border: var(--hair) solid var(--rule-strong);
     margin-bottom: var(--div-6);
 
@@ -206,7 +200,8 @@ watchEffect(() => {
         width: 100%;
         aspect-ratio: 21 / 9;
         object-fit: cover;
-        filter: grayscale(1) contrast(1.3) brightness(0.96);
+        filter: grayscale(1) contrast(1.1);
+        mix-blend-mode: multiply;
 
         @include upto-mobile {
             aspect-ratio: 3 / 2;
@@ -222,9 +217,7 @@ watchEffect(() => {
 .post__corpo :deep(h3),
 .post__corpo :deep(h4) {
     font-family: var(--face-display);
-    font-stretch: 80%;
-    font-weight: 700;
-    text-transform: uppercase;
+    font-weight: 600;
     letter-spacing: var(--track-display);
     line-height: var(--lh-heading);
     margin-top: var(--div-8);
@@ -365,7 +358,5 @@ watchEffect(() => {
 .post__assinatura {
     @include marginal-type;
 
-    text-transform: none;
-    letter-spacing: 0.02em;
 }
 </style>

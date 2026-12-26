@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://samuel.redstoneweb.com.brsitemap.xml
+Sitemap: https://samuel.redstoneweb.com.br/sitemap.xml

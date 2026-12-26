@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { NuxtLink } from "#components";
+
 useHead({
-    title: "Links — Samuel Conradt do Amaral",
+    title: "Links | Samuel Conradt",
     meta: [{ name: "robots", content: "index, follow" }],
 });
 
@@ -36,19 +38,13 @@ const pessoais = [
 <template>
     <div class="plate">
         <div class="plate__frame">
-            <Rail ticks>
-                <span class="rail__entry rail__plate-no">Índice</span>
-                <span class="rail__entry">Links</span>
-            </Rail>
-
             <div class="plate__body links">
-                <h1 class="plate-title links__titulo">Índice de links</h1>
-                <div class="rule links__rule" />
+                <h1 class="plate-title links__titulo">Links</h1>
 
                 <ul class="links__lista">
                     <li v-for="item in pessoais" :key="item.label">
                         <component
-                            :is="item.externo ? 'a' : 'NuxtLink'"
+                            :is="item.externo ? 'a' : NuxtLink"
                             class="links__item"
                             v-bind="
                                 item.externo
@@ -70,9 +66,8 @@ const pessoais = [
                 <section class="desvio">
                     <p class="desvio__label">Serviço e orçamento</p>
                     <p class="desvio__texto">
-                        Projeto sob contrato, site ou sistema para a sua
-                        empresa: isso é atendido pela RedstoneWeb, não por
-                        este perfil.
+                        Site, sistema ou agente de IA para a sua empresa é pela
+                        Redstone Web, minha empresa.
                     </p>
                     <a
                         class="action action--seal"
@@ -80,7 +75,7 @@ const pessoais = [
                         target="_blank"
                         rel="noopener"
                     >
-                        Ir para a RedstoneWeb
+                        Ir para a Redstone Web
                         <Mark name="arrow-right" :size="13" />
                     </a>
                 </section>
@@ -99,11 +94,10 @@ const pessoais = [
 
 .links__titulo {
     font-size: clamp(2.2rem, 6vw, 4rem);
-    font-stretch: 70%;
 }
 
-.links__rule {
-    margin-block: var(--div-3) var(--div-4);
+.links__lista {
+    margin-top: var(--div-4);
 }
 
 .links__item {
@@ -125,10 +119,8 @@ const pessoais = [
 
 .links__label {
     font-family: var(--face-display);
-    font-stretch: 78%;
-    font-weight: 700;
+    font-weight: 600;
     font-size: var(--t-h4);
-    text-transform: uppercase;
     letter-spacing: var(--track-display);
     color: var(--ink);
 }
@@ -136,8 +128,6 @@ const pessoais = [
 .links__detail {
     @include marginal-type;
 
-    text-transform: none;
-    letter-spacing: 0.02em;
 
     @include upto-mobile {
         display: none;
@@ -147,7 +137,7 @@ const pessoais = [
 .desvio {
     margin-top: var(--div-8);
     padding-top: var(--div-3);
-    border-top: var(--hair-heavy) solid var(--rule-strong);
+    border-top: var(--hair) solid var(--rule-strong);
 }
 
 .desvio__label {

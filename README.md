@@ -4,7 +4,7 @@
 
 ![Portfolio Banner](./public/images/og-image.jpg)
 
-**Desenvolvedor Full Stack & AI Developer**
+**Engenheiro de IA e desenvolvedor full stack**
 
 [![Live Demo](https://img.shields.io/badge/Live-Demo-ef233c?style=for-the-badge&logo=vercel)](https://samuel.redstoneweb.com.br)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/samuel-conradt-b5a77b27a)

@@ -4,16 +4,30 @@ export default defineNuxtConfig({
   srcDir: "app/",
   css: ["~/styles/main.scss"],
   modules: ["@nuxt/image", "@nuxtjs/seo"],
+  site: {
+    url: "https://samuel.redstoneweb.com.br",
+    name: "Samuel Conradt",
+    defaultLocale: "pt-BR",
+  },
+  sitemap: {
+    sources: ["/api/__sitemap__/urls"],
+    exclude: ["/admin/**"],
+  },
+  routeRules: {
+    "/admin/**": { robots: false },
+  },
   runtimeConfig: {
     public: {
       buildDate: new Date().toISOString(),
     },
   },
   app: {
+    pageTransition: { name: "pagina", mode: "out-in" },
     head: {
       htmlAttrs: {
         lang: "pt-BR",
       },
+      titleTemplate: "%s",
       charset: "utf-8",
       viewport: "width=device-width, initial-scale=1",
       title: "Samuel Conradt do Amaral",
@@ -21,12 +35,12 @@ export default defineNuxtConfig({
         {
           name: "description",
           content:
-            "Desenvolvedor Full Stack especializado em Node.js, NestJS, React e Vue.js. Criando soluções digitais inovadoras com foco em arquitetura limpa, IA e alto desempenho.",
+            "Engenheiro de IA e desenvolvedor full stack em Criciúma, SC. Agentes com ferramentas, limites e testes, e o sistema em volta: API, banco e tela.",
         },
         {
           name: "keywords",
           content:
-            "desenvolvedor full stack, node.js, nestjs, react, vue.js, typescript, inteligência artificial, AI developer, desenvolvimento web, arquitetura de software, samuel conradt",
+            "engenheiro de ia, desenvolvedor full stack, agentes de ia, nestjs, rust, python, angular, vue.js, typescript, criciúma, samuel conradt",
         },
         { name: "author", content: "Samuel Conradt do Amaral" },
         { name: "robots", content: "index, follow" },
@@ -36,12 +50,12 @@ export default defineNuxtConfig({
         {
           property: "og:title",
           content:
-            "Samuel Conradt do Amaral - Full Stack Developer & AI Developer",
+            "Samuel Conradt | Engenheiro de IA e desenvolvedor full stack",
         },
         {
           property: "og:description",
           content:
-            "Desenvolvedor Full Stack especializado em Node.js, NestJS, React e Vue.js. Criando soluções digitais inovadoras com foco em arquitetura limpa, IA e alto desempenho.",
+            "Engenheiro de IA e desenvolvedor full stack em Criciúma, SC. Agentes com ferramentas, limites e testes, e o sistema em volta: API, banco e tela.",
         },
         {
           property: "og:image",
@@ -54,20 +68,20 @@ export default defineNuxtConfig({
         {
           name: "twitter:title",
           content:
-            "Samuel Conradt do Amaral - Full Stack Developer & AI Developer",
+            "Samuel Conradt | Engenheiro de IA e desenvolvedor full stack",
         },
         {
           name: "twitter:description",
           content:
-            "Desenvolvedor Full Stack especializado em Node.js, NestJS, React e Vue.js. Criando soluções digitais inovadoras.",
+            "Engenheiro de IA e desenvolvedor full stack em Criciúma, SC. Agentes com ferramentas, limites e testes, e o sistema em volta: API, banco e tela.",
         },
         {
           name: "twitter:image",
           content: "https://samuel.redstoneweb.com.br/images/og-image.jpg",
         },
 
-        { name: "theme-color", content: "#0b0b0c" },
-        { name: "msapplication-TileColor", content: "#0b0b0c" },
+        { name: "theme-color", content: "#04070d" },
+        { name: "msapplication-TileColor", content: "#04070d" },
       ],
       link: [
         { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
@@ -79,17 +93,16 @@ export default defineNuxtConfig({
           rel: "preload",
           as: "font",
           type: "font/woff2",
-          href: "/fonts/archivo-latin.woff2",
+          href: "/fonts/selawik-semilight.woff2",
           crossorigin: "anonymous",
         },
         {
           rel: "preload",
           as: "font",
           type: "font/woff2",
-          href: "/fonts/azeret-mono-latin.woff2",
+          href: "/fonts/selawik-regular.woff2",
           crossorigin: "anonymous",
         },
-        { rel: "canonical", href: "https://samuel.redstoneweb.com.br" },
       ],
     },
   },

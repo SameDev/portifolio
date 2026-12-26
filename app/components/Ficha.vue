@@ -1,166 +1,159 @@
 <script setup lang="ts">
 defineProps<{
-    serial: string;
-    kind: "OBRA" | "PAPER" | "EXPERIMENTO";
-    title: string;
-    description: string;
-    materials: string;
-    dating: string;
-    link: string;
-    state?: string;
+    id: string;
+    titulo: string;
+    situacao: string;
+    resumo: string;
+    pontos: string[];
+    stack: string;
+    imagem?: string;
+    link?: { href: string; texto: string };
+    segundoLink?: { href: string; texto: string };
 }>();
 </script>
 
 <template>
-    <article class="ficha">
-        <header class="ficha__head">
-            <span class="ficha__serial" data-numeral>{{ serial }}</span>
-            <Seal variant="quiet">{{ kind }}</Seal>
-            <Seal v-if="state" variant="hollow">{{ state }}</Seal>
+    <article :id="id" class="ficha" data-luz>
+        <header class="ficha__topo">
+            <h3 class="ficha__titulo">{{ titulo }}</h3>
+            <p class="ficha__situacao">{{ situacao }}</p>
+            <Janela v-if="imagem" class="ficha__janela" :titulo="titulo">
+                <img
+                    :src="imagem"
+                    width="1200"
+                    height="750"
+                    :alt="`Tela do ${titulo}`"
+                    loading="lazy"
+                    decoding="async"
+                />
+            </Janela>
         </header>
 
-        <h3 class="ficha__title">
-            <a :href="link" target="_blank" rel="noopener">{{ title }}</a>
-        </h3>
-
-        <p class="ficha__description">{{ description }}</p>
-
-        <dl class="ficha__fields">
-            <div class="ficha__field">
-                <dt>Materiais</dt>
-                <dd>{{ materials }}</dd>
+        <div class="ficha__corpo">
+            <p class="ficha__resumo">{{ resumo }}</p>
+            <ul class="ficha__pontos">
+                <li v-for="ponto in pontos" :key="ponto">{{ ponto }}</li>
+            </ul>
+            <p class="ficha__stack">{{ stack }}</p>
+            <div v-if="link" class="ficha__links">
+                <a class="action action--quiet" :href="link.href" target="_blank" rel="noopener">
+                    {{ link.texto }}
+                    <Mark name="arrow-right" :size="13" />
+                </a>
+                <a
+                    v-if="segundoLink"
+                    class="action action--quiet"
+                    :href="segundoLink.href"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    {{ segundoLink.texto }}
+                    <Mark name="arrow-right" :size="13" />
+                </a>
             </div>
-            <div class="ficha__field">
-                <dt>Datação</dt>
-                <dd data-numeral>{{ dating }}</dd>
-            </div>
-        </dl>
-
-        <a class="ficha__go" :href="link" target="_blank" rel="noopener">
-            <span>Consultar</span>
-            <Mark name="arrow-right" :size="13" />
-        </a>
+        </div>
     </article>
 </template>
 
 <style scoped lang="scss">
+@use "../styles/mixins/glass" as *;
 @use "../styles/mixins/media" as *;
-@use "../styles/mixins/marginalia" as *;
 
 .ficha {
+    --luz: 420px;
+    --luz-forca: 0.1;
+
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    grid-template-areas:
-        "head fields"
-        "title fields"
-        "desc fields"
-        "go fields";
-    column-gap: var(--div-6);
-    padding-block: var(--div-6);
-    border-top: var(--hair) solid var(--rule);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    gap: var(--div-2) var(--div-6);
+    padding: var(--div-6) var(--div-4);
+    scroll-margin-top: 72px;
+
+    & + & {
+        border-top: var(--hair) solid var(--rule);
+    }
 
     @include upto-tablet {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "head" "title" "desc" "fields" "go";
-        row-gap: var(--div-2);
-        padding-block: var(--div-4);
+    }
+
+    @include upto-mobile {
+        padding: var(--div-4) 20px;
     }
 }
 
-.ficha__head {
-    grid-area: head;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--div);
-    margin-bottom: var(--div-2);
-}
-
-.ficha__serial {
-    @include marginal-type;
-
-    color: var(--ink);
-    font-weight: 700;
-}
-
-.ficha__title {
-    grid-area: title;
-    font-family: var(--face-display);
-    font-stretch: 74%;
-    font-weight: 700;
-    font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+.ficha__titulo {
+    font-size: clamp(1.75rem, 2.8vw, 2.375rem);
+    font-weight: 300;
     line-height: var(--lh-heading);
     letter-spacing: var(--track-display);
-    text-transform: uppercase;
-    margin-bottom: var(--div-2);
-
-    a {
-        border-bottom: var(--hair-heavy) solid transparent;
-        transition: border-color var(--t-swap) ease;
-    }
-
-    a:hover,
-    a:focus-visible {
-        border-bottom-color: var(--seal-text);
-    }
 }
 
-.ficha__description {
-    grid-area: desc;
-    font-family: var(--face-read);
-    font-size: var(--t-body);
-    line-height: var(--lh-body);
+.ficha__situacao {
+    max-width: 30ch;
+    margin-top: var(--div);
     color: var(--stone);
-    max-width: 54ch;
-}
-
-.ficha__fields {
-    grid-area: fields;
-    align-self: start;
-    border-left: var(--hair) solid var(--rule);
-    padding-left: var(--div-3);
+    line-height: 1.5;
 
     @include upto-tablet {
-        border-left: none;
-        border-top: var(--hair) dotted var(--rule-strong);
-        padding-left: 0;
-        padding-top: var(--div-2);
+        max-width: none;
     }
 }
 
-.ficha__field + .ficha__field {
+.ficha__janela {
+    @include abrir-ao-rolar;
+
+    max-width: 380px;
     margin-top: var(--div-3);
-}
 
-.ficha__fields dt {
-    @include marginal-type;
-
-    margin-bottom: 4px;
-}
-
-.ficha__fields dd {
-    font-family: var(--face-mono);
-    font-size: var(--t-label);
-    line-height: 1.6;
-    color: var(--ink);
-}
-
-.ficha__go {
-    @include marginal-type;
-
-    grid-area: go;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--div);
-    align-self: end;
-    justify-self: start;
-    min-height: 44px;
-    color: var(--stone);
-    transition: color var(--t-swap) ease;
-
-    &:hover,
-    &:focus-visible {
-        color: var(--ink);
+    img {
+        width: 100%;
+        height: auto;
     }
+}
+
+.ficha__resumo {
+    max-width: 62ch;
+    font-size: 1.1875rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+}
+
+.ficha__pontos {
+    display: grid;
+    gap: 10px;
+    max-width: 64ch;
+    margin-top: var(--div-3);
+
+    li {
+        position: relative;
+        padding-left: 22px;
+        color: #c5d0e0;
+        line-height: 1.55;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0.62em;
+            left: 2px;
+            width: 7px;
+            height: 7px;
+            border-radius: 1px;
+            background: linear-gradient(180deg, #8fd0ff, #1668c8);
+        }
+    }
+}
+
+.ficha__stack {
+    margin-top: var(--div-3);
+    font-size: 0.9375rem;
+    color: var(--stone);
+}
+
+.ficha__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--div-4);
+    margin-top: var(--div);
 }
 </style>

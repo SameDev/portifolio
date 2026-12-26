@@ -1,179 +1,122 @@
 <script setup lang="ts">
-const config = useRuntimeConfig();
-const buildDate = computed(() => {
-    const raw = config.public.buildDate as string;
-    return raw ? raw.slice(0, 10).split("-").reverse().join(".") : "";
+const rodape = ref<HTMLElement | null>(null);
+const visivel = ref(false);
+let observador: IntersectionObserver | undefined;
+
+onMounted(() => {
+    observador = new IntersectionObserver(
+        ([entrada]) => {
+            visivel.value = entrada?.isIntersecting ?? false;
+        },
+        { threshold: 0.6 },
+    );
+    if (rodape.value) observador.observe(rodape.value);
 });
 
-const route = useRoute();
-const serial = computed(
-    () => `SCA-${route.path === "/" ? "FRONT" : route.path.replace(/\W+/g, "-").toUpperCase().slice(1, 18)}`,
-);
+onBeforeUnmount(() => observador?.disconnect());
 </script>
 
 <template>
-    <footer id="contato" class="colofao">
+    <footer id="contato" ref="rodape" class="colofao" :class="{ 'is-visivel': visivel }">
         <div class="colofao__frame">
-            <div class="colofao__block">
-                <h2 class="colofao__title">Samuel Conradt do Amaral</h2>
-                <p class="colofao__prose">
-                    Desenvolvedor full stack e AI developer. Disponível para
-                    conversar sobre vaga, projeto ou o que você está
-                    construindo.
-                </p>
-            </div>
-
-            <div class="colofao__block">
-                <p class="colofao__label">Contato</p>
-                <ul class="colofao__links">
-                    <li>
-                        <a href="mailto:conradtsamuel@gmail.com">
-                            conradtsamuel@gmail.com
-                        </a>
-                    </li>
-                    <li>
-                        <a
-                            href="https://github.com/SameDev"
-                            target="_blank"
-                            rel="noopener"
-                        >
-                            github.com/SameDev
-                        </a>
-                    </li>
-                    <li>
-                        <a
-                            href="https://www.linkedin.com/in/samuel-conradt-b5a77b27a"
-                            target="_blank"
-                            rel="noopener"
-                        >
-                            linkedin.com/in/samuel-conradt
-                        </a>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="colofao__block">
-                <p class="colofao__label">Contratar um projeto</p>
-                <p class="colofao__prose colofao__prose--tight">
-                    Site, sistema ou software sob contrato é atendido pela
-                    minha empresa.
-                </p>
+            <h2 class="colofao__titulo">
+                Tem uma vaga ou um sistema que precisa de IA funcionando?
+            </h2>
+            <div class="colofao__acoes">
+                <a class="action action--seal" href="mailto:conradtsamuel@gmail.com">
+                    Mandar e-mail
+                </a>
                 <a
-                    class="action action--quiet colofao__route"
-                    href="https://www.redstoneweb.com.br/"
+                    class="action"
+                    href="https://www.linkedin.com/in/samuel-conradt-b5a77b27a"
                     target="_blank"
                     rel="noopener"
                 >
-                    RedstoneWeb
-                    <Mark name="arrow-right" :size="13" />
+                    LinkedIn
+                </a>
+                <a class="action" href="https://github.com/SameDev" target="_blank" rel="noopener">
+                    GitHub
                 </a>
             </div>
-
-            <div class="colofao__block colofao__block--serial">
-                <Barcode :serial="serial" />
-                <p class="colofao__serial">
-                    <span>{{ serial }}</span>
-                    <span v-if="buildDate">ED. {{ buildDate }}</span>
-                </p>
-            </div>
+            <p class="colofao__nota">
+                Projeto para a sua empresa, com contrato, é pela
+                <a href="https://www.redstoneweb.com.br/" target="_blank" rel="noopener">Redstone Web</a>,
+                minha empresa.
+            </p>
+            <p class="colofao__fim">Samuel Conradt do Amaral, Criciúma, SC. conradtsamuel@gmail.com</p>
         </div>
     </footer>
 </template>
 
 <style scoped lang="scss">
 @use "../styles/mixins/media" as *;
-@use "../styles/mixins/marginalia" as *;
 
 .colofao {
-    border-top: var(--hair) solid var(--rule);
-    padding: var(--div-8) var(--div-3) var(--div-6);
+    display: flex;
+    align-items: center;
+    min-height: calc(100dvh - 57px);
+    scroll-margin-top: 57px;
+    border-top: var(--hair) solid rgb(120 170 235 / 0.24);
+    background: linear-gradient(180deg, rgb(4 7 13 / 0.35), rgb(4 7 13 / 0.8));
+}
+
+.is-visivel .action--seal {
+    @include motion-ok {
+        animation: chamar 1100ms ease-out 350ms 2;
+    }
+}
+
+@keyframes chamar {
+    from {
+        box-shadow: 0 0 0 0 rgb(92 184 255 / 0.65);
+    }
+
+    to {
+        box-shadow: 0 0 0 20px rgb(92 184 255 / 0);
+    }
 }
 
 .colofao__frame {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr 0.8fr;
-    gap: var(--div-6) var(--div-4);
-    max-width: 1440px;
+    width: 100%;
+    max-width: 1280px;
     margin-inline: auto;
-
-    @include upto-tablet {
-        grid-template-columns: 1fr 1fr;
-    }
+    padding: var(--div-8) var(--div-4) var(--div-4);
 
     @include upto-mobile {
-        grid-template-columns: 1fr;
-        gap: var(--div-4);
+        padding: var(--div-8) 20px var(--div-3);
     }
 }
 
-.colofao__title {
-    font-family: var(--face-display);
-    font-stretch: 78%;
-    font-weight: 700;
-    font-size: var(--t-h4);
-    text-transform: uppercase;
+.colofao__titulo {
+    max-width: 20ch;
+    font-size: clamp(2.125rem, 4.6vw, 3.75rem);
+    font-weight: 300;
+    line-height: 1.1;
     letter-spacing: var(--track-display);
-    margin-bottom: var(--div-2);
+    text-wrap: balance;
 }
 
-.colofao__label {
-    @include marginal-type;
-
-    margin-bottom: var(--div-2);
-    padding-bottom: var(--div);
-    border-bottom: var(--hair) solid var(--rule);
-}
-
-.colofao__prose {
-    font-family: var(--face-read);
-    font-size: var(--t-body);
-    line-height: var(--lh-body);
-    color: var(--stone);
-    max-width: 42ch;
-}
-
-.colofao__prose--tight {
-    margin-bottom: var(--div-2);
-}
-
-.colofao__links {
+.colofao__acoes {
     display: flex;
-    flex-direction: column;
-    gap: var(--div);
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: var(--div-4);
 }
 
-.colofao__links a {
-    @include marginal-type;
+.colofao__nota {
+    margin-top: var(--div-4);
+    color: #c5d0e0;
 
-    display: inline-block;
-    text-transform: none;
-    letter-spacing: 0.02em;
-    color: var(--ink);
-    border-bottom: var(--hair) solid var(--rule-strong);
-    transition: border-color var(--t-swap) ease;
-
-    &:hover,
-    &:focus-visible {
-        border-bottom-color: var(--seal-text);
+    a {
+        color: var(--blue-text);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
     }
 }
 
-.colofao__route {
-    margin-top: var(--div);
-}
-
-.colofao__block--serial {
-    display: flex;
-    flex-direction: column;
-    gap: var(--div);
-    align-items: flex-start;
-}
-
-.colofao__serial {
-    @include marginal-type;
-
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+.colofao__fim {
+    margin-top: var(--div-8);
+    font-size: 0.9375rem;
+    color: var(--stone);
 }
 </style>

@@ -2,7 +2,7 @@
 import type { AdminPost, AdminUser } from "~/composables/useAdmin";
 
 definePageMeta({ middleware: "auth", layout: "oficina" });
-useHead({ title: "Oficina — Samuel Conradt do Amaral" });
+useHead({ title: "Oficina | Samuel Conradt" });
 
 const {
     authHeaders,
@@ -292,10 +292,8 @@ onMounted(async () => {
 
 .oficina__mark {
     font-family: var(--face-display);
-    font-stretch: 78%;
-    font-weight: 700;
+    font-weight: 600;
     font-size: var(--t-label);
-    text-transform: uppercase;
     letter-spacing: 0.06em;
 }
 
@@ -326,10 +324,8 @@ onMounted(async () => {
 
 .oficina__title {
     font-family: var(--face-display);
-    font-stretch: 74%;
-    font-weight: 700;
+    font-weight: 600;
     font-size: var(--t-h2);
-    text-transform: uppercase;
     letter-spacing: var(--track-display);
 }
 
@@ -376,8 +372,6 @@ onMounted(async () => {
     @include marginal-type;
 
     padding-block: var(--div-6);
-    text-transform: none;
-    letter-spacing: 0.02em;
     font-size: var(--t-body);
 }
 
@@ -423,7 +417,6 @@ onMounted(async () => {
 .tabela__titulo {
     display: block;
     font-family: var(--face-display);
-    font-stretch: 84%;
     font-weight: 600;
     font-size: var(--t-body);
     color: var(--ink);
@@ -436,7 +429,6 @@ onMounted(async () => {
 
     display: block;
     margin-top: 2px;
-    text-transform: none;
 }
 
 .tabela__tags {
@@ -495,10 +487,8 @@ onMounted(async () => {
 
 .dialogo__titulo {
     font-family: var(--face-display);
-    font-stretch: 78%;
-    font-weight: 700;
+    font-weight: 600;
     font-size: var(--t-h4);
-    text-transform: uppercase;
     letter-spacing: var(--track-display);
     margin-bottom: var(--div-2);
 }
@@ -519,7 +509,6 @@ onMounted(async () => {
 
     margin-top: var(--div-2);
     color: var(--seal-text);
-    text-transform: none;
 }
 
 .dialogo__acoes {

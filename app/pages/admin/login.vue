@@ -83,7 +83,7 @@ useHead({
 
 <style scoped lang="scss">
 @use "../../styles/mixins/marginalia" as *;
-@use "../../styles/mixins/rule" as *;
+@use "../../styles/mixins/glass" as *;
 
 .entrada {
     display: grid;
@@ -93,20 +93,17 @@ useHead({
 }
 
 .entrada__prancha {
-    @include registration-marks(12px, -6px);
+    @include glass;
 
     position: relative;
     width: min(420px, 100%);
     padding: var(--div-6);
-    border: var(--hair) solid var(--rule-strong);
 }
 
 .entrada__titulo {
     font-family: var(--face-display);
-    font-stretch: 74%;
-    font-weight: 700;
+    font-weight: 300;
     font-size: var(--t-h2);
-    text-transform: uppercase;
     letter-spacing: var(--track-display);
 }
 
@@ -127,7 +124,7 @@ useHead({
     input {
         min-height: 44px;
         padding-block: var(--div);
-        font-family: var(--face-mono);
+        font-family: var(--face-display);
         font-size: var(--t-label);
         color: var(--ink);
         border-bottom: var(--hair) solid var(--rule-strong);
@@ -145,8 +142,6 @@ useHead({
     margin-bottom: var(--div-2);
     padding: var(--div) var(--div-2);
     color: var(--seal-text);
-    text-transform: none;
-    letter-spacing: 0.02em;
     border: var(--hair) solid currentColor;
 }
 

@@ -30,7 +30,7 @@ const submitSearch = () => {
             @click="open = !open"
         >
             <Mark :name="open ? 'cross' : 'arrow-down'" :size="13" />
-            <span>Aparato</span>
+            <span>Buscar e filtrar</span>
         </button>
 
         <div id="aparato-corpo" class="aparato__body" :class="{ 'is-open': open }">
@@ -41,7 +41,7 @@ const submitSearch = () => {
                         id="aparato-busca"
                         v-model="searchQuery"
                         type="search"
-                        placeholder="termo"
+                        placeholder="Buscar no blog"
                     />
                     <button type="submit" aria-label="Buscar no volume">
                         <Mark name="arrow-right" :size="13" />
@@ -63,7 +63,7 @@ const submitSearch = () => {
             <nav v-if="tags.length" class="aparato__block">
                 <p class="aparato__label">Tags</p>
                 <ul class="aparato__list aparato__list--tags">
-                    <li v-for="tag in tags" :key="tag.name">
+                    <li v-for="tag in tags.slice(0, 12)" :key="tag.name">
                         <NuxtLink :to="{ path: '/blog', query: { tag: tag.name } }">
                             <span>{{ tag.name }}</span>
                             <span class="aparato__count" data-numeral>
@@ -143,8 +143,8 @@ const submitSearch = () => {
         flex: 1 1 auto;
         min-width: 0;
         padding-block: var(--div);
-        font-family: var(--face-mono);
-        font-size: var(--t-label);
+        font-family: var(--face-display);
+        font-size: 1rem;
         color: var(--ink);
 
         &::placeholder {
@@ -181,8 +181,6 @@ const submitSearch = () => {
     gap: var(--div);
     min-height: 32px;
     padding-block: 4px;
-    text-transform: none;
-    letter-spacing: 0.02em;
     border-bottom: var(--hair) dotted transparent;
     transition: color var(--t-swap) ease, border-color var(--t-swap) ease;
 

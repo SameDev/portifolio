@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import type { BlogPost } from "~/composables/useBlogPosts";
 
-definePageMeta({ layout: "leitura" });
-
 const route = useRoute();
 
 const year = computed(() => route.params.year as string);
@@ -25,7 +23,7 @@ const linkDoPost = (post: BlogPost) =>
     `/blog/${year.value}/${month.value}/${day.value}/${post.slug}`;
 
 useSeoMeta({
-    title: `Caderno de ${dataCurta.value} — Samuel Conradt do Amaral`,
+    title: `Textos de ${dataCurta.value} | Samuel Conradt`,
     robots: "noindex, follow",
 });
 </script>
@@ -33,30 +31,22 @@ useSeoMeta({
 <template>
     <div class="plate">
         <div class="plate__frame">
-            <Rail ticks>
-                <span class="rail__entry rail__plate-no">Caderno</span>
-                <span class="rail__entry" data-numeral>{{ dataCurta }}</span>
-                <span class="rail__entry" data-numeral>
-                    {{ posts.length }} pranchas
-                </span>
-            </Rail>
-
             <div class="plate__body">
                 <NuxtLink class="caderno__back" to="/blog">
                     <Mark name="arrow-left" :size="13" />
-                    Sumário
+                    Blog
                 </NuxtLink>
 
                 <h1 class="caderno__data" data-numeral>{{ dataCurta }}</h1>
-                <p class="caderno__sub">Pranchas compostas nesta data.</p>
+                <p class="caderno__sub">Textos publicados nesta data.</p>
                 <div class="rule caderno__rule" />
 
-                <p v-if="pending" class="caderno__estado">Lendo o caderno…</p>
+                <p v-if="pending" class="caderno__estado">Carregando os textos…</p>
                 <p v-else-if="error" class="caderno__estado">
-                    O caderno não pôde ser lido agora.
+                    Não deu para carregar os textos agora.
                 </p>
                 <p v-else-if="!posts.length" class="caderno__estado">
-                    Nenhuma prancha foi composta nesta data.
+                    Nenhum texto publicado nesta data.
                 </p>
 
                 <ol v-else class="caderno__lista">
@@ -95,11 +85,10 @@ useSeoMeta({
 
 .caderno__data {
     font-family: var(--face-display);
-    font-stretch: 68%;
-    font-weight: 800;
-    font-size: clamp(3rem, 12vw, 8rem);
+    font-weight: 300;
+    font-size: clamp(2.5rem, 5vw, 4rem);
     line-height: var(--lh-tight);
-    letter-spacing: var(--track-monument);
+    letter-spacing: var(--track-display);
     color: var(--ink);
 }
 
@@ -118,8 +107,6 @@ useSeoMeta({
     @include marginal-type;
 
     padding-block: var(--div-6);
-    text-transform: none;
-    letter-spacing: 0.02em;
     font-size: var(--t-body);
     font-family: var(--face-read);
 }
@@ -132,12 +119,10 @@ useSeoMeta({
 
 .entrada__title {
     font-family: var(--face-display);
-    font-stretch: 78%;
-    font-weight: 700;
+    font-weight: 600;
     font-size: var(--t-h4);
     line-height: var(--lh-heading);
     letter-spacing: var(--track-display);
-    text-transform: uppercase;
     color: var(--ink);
     transition: color var(--t-swap) ease;
 }

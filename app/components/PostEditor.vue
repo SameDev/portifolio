@@ -235,7 +235,6 @@ onMounted(async () => {
 
     padding: var(--div-2) var(--div-3);
     color: var(--seal-text);
-    text-transform: none;
     border-bottom: var(--hair) solid var(--rule);
 }
 
@@ -343,9 +342,7 @@ onMounted(async () => {
 .painel__preview :deep(h2),
 .painel__preview :deep(h3) {
     font-family: var(--face-display);
-    font-stretch: 80%;
-    font-weight: 700;
-    text-transform: uppercase;
+    font-weight: 600;
     letter-spacing: var(--track-display);
     margin-top: var(--div-6);
     margin-bottom: var(--div-2);

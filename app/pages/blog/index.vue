@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import type { BlogPost } from "~/composables/useBlogPosts";
 
-definePageMeta({ layout: "leitura" });
-
 const route = useRoute();
 const router = useRouter();
 
@@ -53,7 +51,7 @@ const irParaPagina = (nova: number) => {
 };
 
 useSeoMeta({
-    title: "Volume — Samuel Conradt do Amaral",
+    title: "Blog | Samuel Conradt",
     description:
         "Textos sobre engenharia de software, inteligência artificial e arquitetura, escritos por Samuel Conradt do Amaral.",
 });
@@ -64,12 +62,11 @@ useSeoMeta({
         <div class="plate__frame volume">
             <div class="plate__body">
                 <header class="volume__head">
-                    <h1 class="plate-title volume__title">Volume</h1>
+                    <h1 class="plate-title volume__title">Blog</h1>
                     <p class="volume__sub">
                         Engenharia de software, inteligência artificial e
                         arquitetura.
                     </p>
-                    <div class="rule volume__rule" />
                 </header>
 
                 <p v-if="filtro" class="volume__filtro">
@@ -80,15 +77,15 @@ useSeoMeta({
                     </NuxtLink>
                 </p>
 
-                <p v-if="pending" class="volume__estado">Compondo o volume…</p>
+                <p v-if="pending" class="volume__estado">Carregando os textos…</p>
 
                 <p v-else-if="error" class="volume__estado">
-                    O volume não pôde ser lido agora. Recarregue a página; se
-                    persistir, o serviço de posts está fora do ar.
+                    Não deu para carregar os textos agora. Recarregue a página em
+                    alguns instantes.
                 </p>
 
                 <p v-else-if="!posts.length" class="volume__estado">
-                    Nenhuma prancha corresponde a esse critério.
+                    Nenhum texto encontrado. Tente outra busca ou limpe o filtro.
                 </p>
 
                 <template v-else>
@@ -168,7 +165,7 @@ useSeoMeta({
                         </button>
 
                         <span class="paginacao__pos" data-numeral>
-                            Prancha {{ pagination.page }} de
+                            Página {{ pagination.page }} de
                             {{ pagination.totalPages }}
                         </span>
 
@@ -177,7 +174,7 @@ useSeoMeta({
                             :disabled="page >= pagination.totalPages"
                             @click="irParaPagina(page + 1)"
                         >
-                            Seguinte
+                            Próxima
                             <Mark name="arrow-right" :size="13" />
                         </button>
                     </nav>
@@ -194,6 +191,8 @@ useSeoMeta({
 @use "../../styles/mixins/marginalia" as *;
 
 .volume {
+    display: grid;
+    gap: var(--div-6);
     grid-template-columns: minmax(0, 1fr) 240px;
 
     @include upto-tablet {
@@ -206,8 +205,7 @@ useSeoMeta({
 }
 
 .volume__title {
-    font-size: clamp(2.5rem, 7vw, 5rem);
-    font-stretch: 70%;
+    font-size: clamp(2.5rem, 5vw, 4rem);
 }
 
 .volume__sub {
@@ -215,10 +213,6 @@ useSeoMeta({
     font-size: var(--t-lead);
     color: var(--stone);
     margin-top: var(--div);
-}
-
-.volume__rule {
-    margin-top: var(--div-3);
 }
 
 .volume__filtro {
@@ -232,19 +226,21 @@ useSeoMeta({
     @include marginal-type;
 
     padding-block: var(--div-6);
-    text-transform: none;
-    letter-spacing: 0.02em;
     font-size: var(--t-body);
     font-family: var(--face-read);
 }
 
 .destaque {
-    border-top: var(--hair-heavy) solid var(--ink);
+    border-top: var(--hair) solid var(--rule-strong);
     padding-top: var(--div-3);
     margin-bottom: var(--div-6);
 }
 
 .destaque__capa {
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #12498c;
+    isolation: isolate;
     margin-bottom: var(--div-3);
     border: var(--hair) solid var(--rule-strong);
 
@@ -252,7 +248,8 @@ useSeoMeta({
         width: 100%;
         aspect-ratio: 21 / 9;
         object-fit: cover;
-        filter: grayscale(1) contrast(1.3) brightness(0.96);
+        filter: grayscale(1) contrast(1.1);
+        mix-blend-mode: multiply;
     }
 
     @include upto-mobile {
@@ -273,12 +270,10 @@ useSeoMeta({
 
 .destaque__title {
     font-family: var(--face-display);
-    font-stretch: 74%;
-    font-weight: 700;
-    font-size: clamp(1.9rem, 4vw, 3.2rem);
+    font-weight: 300;
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
     line-height: var(--lh-heading);
     letter-spacing: var(--track-display);
-    text-transform: uppercase;
     color: var(--ink);
 }
 
@@ -318,12 +313,10 @@ useSeoMeta({
 
 .entrada__title {
     font-family: var(--face-display);
-    font-stretch: 78%;
-    font-weight: 700;
+    font-weight: 600;
     font-size: var(--t-h4);
     line-height: var(--lh-heading);
     letter-spacing: var(--track-display);
-    text-transform: uppercase;
     color: var(--ink);
     transition: color var(--t-swap) ease;
 }
