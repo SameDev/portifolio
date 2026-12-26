@@ -1,37 +1,40 @@
 <script setup lang="ts">
-import { NuxtLink } from "#components";
-
 useSeoMeta({
     title: "Links | Samuel Conradt",
     description:
-        "GitHub, LinkedIn, Instagram e WhatsApp de Samuel Conradt, e o caminho para pedir orçamento pela Redstone Web.",
+        "Projetos, blog, currículo e contato de Samuel Conradt, engenheiro de IA e desenvolvedor full stack.",
 });
 
-const pessoais = [
-    { label: "Portfólio", detail: "samuel.redstoneweb.com.br", to: "/" },
+const paginas = [
     {
-        label: "GitHub",
-        detail: "github.com/SameDev",
-        to: "https://github.com/SameDev",
-        externo: true,
+        nome: "O exemplo do vídeo",
+        detalhe: "Toque em \"vendi 4000 pro João\" e veja o código segurar a venda.",
+        icone: "como-funciona",
+        to: "/#como-funciona",
     },
     {
-        label: "LinkedIn",
-        detail: "linkedin.com/in/samuel-conradt",
-        to: "https://www.linkedin.com/in/samuel-conradt-b5a77b27a",
-        externo: true,
+        nome: "Projetos",
+        detalhe: "Os agentes e sistemas que eu fiz.",
+        icone: "projetos",
+        to: "/#projetos",
     },
     {
-        label: "Instagram",
-        detail: "@13samuelconradt",
-        to: "https://www.instagram.com/13samuelconradt/",
-        externo: true,
+        nome: "Blog",
+        detalhe: "Textos sobre IA e programação.",
+        icone: "blog",
+        to: "/blog",
     },
     {
-        label: "WhatsApp",
-        detail: "contato pessoal",
-        to: "https://api.whatsapp.com/send?phone=5548999270576",
-        externo: true,
+        nome: "Jogos",
+        detalhe: "Basquete, campo minado e o porteiro da IA.",
+        icone: "jogos",
+        to: "/#jogos",
+    },
+    {
+        nome: "Currículo",
+        detalhe: "Experiência e tecnologias, pronto para salvar em PDF.",
+        icone: "curriculo",
+        to: "/curriculo",
     },
 ];
 </script>
@@ -39,120 +42,172 @@ const pessoais = [
 <template>
     <div class="plate">
         <div class="plate__frame">
-            <div class="plate__body links">
-                <h1 class="plate-title links__titulo">Links</h1>
+            <div class="links">
+                <header class="links__topo">
+                    <img src="/images/samuel.webp" width="720" height="720" alt="" />
+                    <div>
+                        <h1>Samuel Conradt</h1>
+                        <p>Engenheiro de IA e desenvolvedor full stack. Explico IA e código com meu avatar 3D.</p>
+                    </div>
+                </header>
+
+                <section class="links__pedido" aria-labelledby="links-pedido">
+                    <h2 id="links-pedido">Precisa de um agente de IA ou de um sistema?</h2>
+                    <p>Eu desenvolvo pela Redstone Web, minha empresa.</p>
+                    <div class="links__acoes">
+                        <a
+                            class="action action--seal"
+                            href="https://api.whatsapp.com/send?phone=5548999270576"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            Chamar no WhatsApp
+                        </a>
+                        <a class="action" href="https://www.redstoneweb.com.br/" target="_blank" rel="noopener">
+                            Ver a Redstone Web
+                        </a>
+                    </div>
+                </section>
 
                 <ul class="links__lista">
-                    <li v-for="item in pessoais" :key="item.label">
-                        <component
-                            :is="item.externo ? 'a' : NuxtLink"
-                            class="links__item"
-                            v-bind="
-                                item.externo
-                                    ? {
-                                          href: item.to,
-                                          target: '_blank',
-                                          rel: 'noopener',
-                                      }
-                                    : { to: item.to }
-                            "
-                        >
-                            <span class="links__label">{{ item.label }}</span>
-                            <span class="links__detail">{{ item.detail }}</span>
+                    <li v-for="item in paginas" :key="item.to">
+                        <NuxtLink class="links__item" :to="item.to">
+                            <img :src="`/images/icones/${item.icone}.webp`" width="44" height="44" alt="" />
+                            <span class="links__texto">
+                                <strong>{{ item.nome }}</strong>
+                                <span>{{ item.detalhe }}</span>
+                            </span>
                             <Mark name="arrow-right" :size="13" />
-                        </component>
+                        </NuxtLink>
                     </li>
                 </ul>
-
-                <section class="desvio">
-                    <p class="desvio__label">Serviço e orçamento</p>
-                    <p class="desvio__texto">
-                        Se a sua empresa precisa de site, sistema ou agente de IA,
-                        fale comigo pela Redstone Web.
-                    </p>
-                    <a
-                        class="action action--seal"
-                        href="https://www.redstoneweb.com.br/"
-                        target="_blank"
-                        rel="noopener"
-                    >
-                        Ir para a Redstone Web
-                        <Mark name="arrow-right" :size="13" />
-                    </a>
-                </section>
             </div>
         </div>
     </div>
 </template>
 
 <style scoped lang="scss">
+@use "../../styles/mixins/glass" as *;
 @use "../../styles/mixins/media" as *;
-@use "../../styles/mixins/marginalia" as *;
 
 .links {
-    max-width: 640px;
+    display: grid;
+    gap: var(--div-3);
+    max-width: 600px;
+    margin-inline: auto;
 }
 
-.links__titulo {
-    font-size: clamp(2.2rem, 6vw, 4rem);
+.links__topo {
+    display: flex;
+    align-items: center;
+    gap: var(--div-3);
+
+    img {
+        flex: 0 0 auto;
+        width: 96px;
+        height: 96px;
+        border: 3px solid rgb(190 220 255 / 0.55);
+        border-radius: 14px;
+        box-shadow: 0 6px 20px rgb(0 10 30 / 0.45);
+        object-fit: cover;
+    }
+
+    h1 {
+        font-size: clamp(1.75rem, 7vw, 2.25rem);
+        font-weight: 300;
+        line-height: 1.15;
+        letter-spacing: var(--track-display);
+    }
+
+    p {
+        margin-top: 6px;
+        line-height: 1.45;
+        color: var(--stone);
+        text-wrap: pretty;
+    }
+}
+
+.links__pedido {
+    @include glass;
+
+    padding: var(--div-3);
+
+    h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.3;
+        text-wrap: balance;
+    }
+
+    p {
+        margin-block: 6px var(--div-2);
+        color: var(--stone);
+    }
+}
+
+.links__acoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+
+    @include upto-mobile {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 .links__lista {
-    margin-top: var(--div-4);
+    @include glass;
+
+    overflow: hidden;
+
+    li + li {
+        border-top: var(--hair) solid var(--rule);
+    }
 }
 
 .links__item {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    align-items: baseline;
-    gap: var(--div-2);
-    padding-block: var(--div-3);
-    min-height: 56px;
-    border-top: var(--hair) solid var(--rule);
-    color: var(--stone);
-    transition: color var(--t-swap) ease;
-
-    &:hover,
-    &:focus-visible {
-        color: var(--ink);
-    }
-}
-
-.links__label {
-    font-family: var(--face-display);
-    font-weight: 600;
-    font-size: var(--t-h4);
-    letter-spacing: var(--track-display);
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
     color: var(--ink);
-}
+    transition: background-color var(--t-swap) ease;
 
-.links__detail {
-    @include marginal-type;
+    @media (hover: hover) {
+        &:hover {
+            background-color: rgb(120 180 255 / 0.12);
+        }
+    }
 
+    &:active {
+        background-color: rgb(120 180 255 / 0.18);
+    }
 
-    @include upto-mobile {
-        display: none;
+    &:focus-visible {
+        outline-offset: -3px;
+    }
+
+    img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
     }
 }
 
-.desvio {
-    margin-top: var(--div-8);
-    padding-top: var(--div-3);
-    border-top: var(--hair) solid var(--rule-strong);
-}
+.links__texto {
+    display: grid;
+    gap: 2px;
+    line-height: 1.35;
 
-.desvio__label {
-    @include marginal-type;
+    strong {
+        font-size: 1.125rem;
+        font-weight: 600;
+    }
 
-    margin-bottom: var(--div-2);
-}
-
-.desvio__texto {
-    font-family: var(--face-read);
-    font-size: var(--t-body);
-    line-height: var(--lh-body);
-    color: var(--stone);
-    max-width: 52ch;
-    margin-bottom: var(--div-3);
+    span {
+        font-size: 0.9375rem;
+        color: var(--stone);
+    }
 }
 </style>
