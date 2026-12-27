@@ -38,16 +38,17 @@ export const projetos: Projeto[] = [
         id: "lumard",
         titulo: "Lumard",
         genero: "Assistente local",
-        situacao: "Projeto pessoal, código fechado.",
+        situacao: "Código aberto, licença MIT.",
         resumo:
-            "Assistente que roda no meu computador. Falo com ele por voz para mexer em projetos, arquivos, música e servidores.",
+            "Assistente que roda no próprio computador, no Linux. Falo com ele por voz para mexer em projetos, arquivos, música e servidores.",
         pontos: [
-            "O núcleo é em Rust, com mais de 700 testes. As conversas e a memória ficam num SQLite na própria máquina.",
+            "É feito em Rust, com mais de 700 testes. As conversas e a memória ficam num SQLite na própria máquina.",
             "Dependendo do pedido, usa um modelo local pelo Ollama ou chama GPT, Claude e Gemini.",
             "Acorda com uma palavra e transcreve a fala com Whisper. Comando simples nem passa pelo modelo.",
             "Toda chamada de ferramenta fica anotada: qual modelo pediu, quanto demorou e no que deu.",
         ],
         stack: "Rust, Axum, SQLite, Vue, Tauri, Ollama e Whisper",
+        link: { href: "https://github.com/SameDev/lumard-open", texto: "Ver o código" },
     },
     {
         id: "timbra",

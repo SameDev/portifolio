@@ -462,7 +462,7 @@ onBeforeUnmount(() => {
             <div class="cartao">
                 <img src="/images/samuel.webp" width="720" height="720" alt="Samuel Conradt" decoding="async" />
                 <dl class="cartao__numeros">
-                    <div><dt>testes no Lumard</dt><dd>746</dd></div>
+                    <div><dt>testes no Lumard</dt><dd>700+</dd></div>
                     <div><dt>ferramentas no Tattoo Smart</dt><dd>41</dd></div>
                     <div><dt>falhas críticas corrigidas</dt><dd>40+</dd></div>
                 </dl>
