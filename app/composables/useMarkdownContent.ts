@@ -1,5 +1,5 @@
 import MarkdownIt from 'markdown-it'
-import katex from '@vscode/markdown-it-katex'
+import { katex } from '@mdit/plugin-katex'
 
 let markdownInstance: MarkdownIt | null = null
 

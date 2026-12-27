@@ -4,15 +4,12 @@ export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
   devtools: { enabled: true },
   srcDir: "app/",
-  css: ["~/styles/main.scss"],
+  css: ["katex/dist/katex.min.css", "~/styles/main.scss"],
   modules: ["@nuxt/image", "@nuxtjs/seo"],
   site: {
     url: siteUrl,
     name: "Samuel Conradt",
     defaultLocale: "pt-BR",
-  },
-  build: {
-    transpile: ["@vscode/markdown-it-katex"],
   },
   schemaOrg: {
     identity: {
@@ -47,6 +44,9 @@ export default defineNuxtConfig({
       sameAs: [contato.linkedin, contato.github, contato.instagram],
     },
   },
+  ogImage: { enabled: false },
+  aiReady: { enabled: false },
+  skewProtection: { enabled: false },
   sitemap: {
     sources: ["/api/__sitemap__/urls"],
     exclude: ["/admin/**"],

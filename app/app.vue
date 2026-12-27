@@ -5,8 +5,6 @@
 </template>
 
 <script lang="ts" setup>
-import "katex/dist/katex.min.css";
-
 const route = useRoute();
 
 const enderecoCanonico = computed(() => {
